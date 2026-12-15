@@ -146,3 +146,6 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+/* Project screenshots are 16:10 but the featured card frame is portrait: anchor to the left so the headline stays in view */
+img[src$="/kr/vakym.jpg"], img[src$="/kr/sociax.jpg"], img[src$="/kr/recipex.jpg"] { object-position: 0% 50% !important; }
