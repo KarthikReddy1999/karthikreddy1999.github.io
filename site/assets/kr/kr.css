@@ -9,12 +9,24 @@
   --kr-purple: #8427de;
   --kr-green: #039754;
   --kr-line: rgba(14, 16, 20, .1);
-  --kr-font: "PP Neue Montreal Medium", "Inter", system-ui, sans-serif;
-  --kr-bold: "PP Neue Montreal Bold", "Inter", system-ui, sans-serif;
-  --kr-italic: "PP Neue Montreal SemiBold italic", "PP Neue Montreal Italic", Georgia, serif;
-  --kr-mono: "Fragment Mono", ui-monospace, monospace;
+  /* one font everywhere: the site's own PP Neue Montreal Medium */
+  --kr-font: "PP Neue Montreal Medium", "PP Neue Montreal Medium Placeholder", sans-serif;
+  --kr-bold: var(--kr-font);
+  --kr-mono: var(--kr-font);
   --kr-ease: cubic-bezier(.2, .8, .2, 1);
 }
+/* one background everywhere: the hero's cream + grid lines, carried down the whole page */
+body {
+  --token-ff14f010-34c5-4ada-b047-4cbbbdde5f72: #fff9f2;
+  background-color: #fff9f2 !important;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .07) .65px, transparent .65px), linear-gradient(90deg, rgba(0, 0, 0, .07) .65px, transparent .65px),
+    linear-gradient(rgba(0, 0, 0, .05) .5px, transparent .5px), linear-gradient(90deg, rgba(0, 0, 0, .05) .5px, transparent .5px) !important;
+  background-size: 80px 80px, 80px 80px, 5px 5px, 5px 5px !important;
+  background-attachment: fixed !important;
+}
+.framer-ruT5y.framer-1t0l5y4, .framer-UCx3k.framer-72rtr7, .framer-bnv1pm-container > div { background: transparent !important; }
+.framer-bnv1pm-container svg { display: none; }
 .kr-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 .kr-i { width: 20px; height: 20px; flex: none; }
 .kr-doodle { position: absolute; width: 1em; height: 1em; }
