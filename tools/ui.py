@@ -17,7 +17,6 @@ FAVICON = C.IMG + 'kr/favicon'
 NAME, SHORT = 'Karthik Reddy Ereddy', 'Karthik Reddy'
 ROLE = 'Full-Stack & AI Engineer'
 
-# From the résumé (src/resume.pdf)
 SKILLS = {
     'Languages': ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
     'Backend': ['Node.js', 'Express', 'Spring Boot', 'Flask', 'FastAPI', 'REST APIs', 'Microservices'],
@@ -30,8 +29,7 @@ SKILLS = {
 # Only used in the JSON-LD (search engines), not shown on the page
 SCHOOLS = ['Illinois Institute of Technology', 'Gitam University']
 CERTS = ['AWS Cloud Practitioner', 'AWS Developer Associate', 'Workato Automation Specialist']
-NAV = [('Home', '/', 'home'), ('About', '/about-me', 'about'), ('Projects', '/projects', 'projects'),
-       ('Résumé', C.RESUME, 'resume')]
+NAV = [('Home', '/', 'home'), ('About', '/about-me', 'about'), ('Projects', '/projects', 'projects')]
 SOCIAL = [('GitHub', C.GITHUB), ('LinkedIn', C.LINKEDIN), ('X', C.X)]
 
 e = lambda t: html.escape(str(t))
@@ -41,7 +39,6 @@ ICONS = {
     'home': '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     'about': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
     'projects': '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 22h8M12 18v4"/>',
-    'resume': '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/>',
     'search': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/>',
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     'github': '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/>',
@@ -110,7 +107,7 @@ def write_assets(out):
 def dock(page):
     links = ''.join(
         f'<a class="kr-dock-link" href="{href}" data-key="{key}"{" aria-current=page" if key == page else ""}'
-        f'{" target=_blank rel=noopener" if key == "resume" else ""}>{icon(key)}<span class="kr-tip">{label}</span></a>'
+        f'>{icon(key)}<span class="kr-tip">{label}</span></a>'
         for label, href, key in NAV)
     return (f'<nav class="kr-dock" aria-label="Main">{links}<span class="kr-dock-sep"></span>'
             f'<button class="kr-dock-link" type="button" data-kr-palette>{icon("search")}<span class="kr-tip">Search <kbd>⌘K</kbd></span></button>'

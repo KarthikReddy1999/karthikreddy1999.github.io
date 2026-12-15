@@ -35,7 +35,6 @@ EMAIL = 'karthikreddyprof@gmail.com'
 GITHUB = 'https://github.com/KarthikReddy1999'
 LINKEDIN = 'https://www.linkedin.com/in/karthikreddyereddy/'
 X = 'https://x.com/Karthi_926'
-RESUME = '/resume.pdf'  # copied from src/resume.pdf
 TITLE = 'Karthik Reddy | Full-Stack & AI Engineer'
 DESC = ('Karthik Reddy builds web products end to end and the AI pipelines behind them. '
         'Three years across US logistics, enterprise software, research and AI agents for recruiting.')
@@ -290,7 +289,7 @@ STYLE = """<style data-kr>
 def swaps_common():
     return [
         ('uxridham@gmail.com', EMAIL),
-        ('https://framer.link/Cisayri', RESUME),
+        ('https://framer.link/Cisayri', LINKEDIN),  # template's résumé button: no PDF is published
         ('https://www.framerthemes.store/', X),
         ('https://www.youtube.com/', GITHUB),
         ('https://www.linkedin.com/', LINKEDIN),
@@ -299,6 +298,7 @@ def swaps_common():
         ('https://affinitty.framer.website', 'https://karthikreddy1999.github.io'),
         ('Ready for the work ?', 'Hiring for a full-stack or AI role?'),
         ('Currently open for collaboration', 'Open to full-time roles'),
+        ('Download resume', 'View LinkedIn'),
     ]
 
 

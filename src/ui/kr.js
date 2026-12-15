@@ -135,7 +135,7 @@
   function run(it) {
     closePalette();
     if (it.copy) return copy(it.copy);
-    if (/^https?:/.test(it.href) || /\.pdf$/.test(it.href)) open(it.href, '_blank', 'noopener');
+    if (/^https?:/.test(it.href)) open(it.href, '_blank', 'noopener');
     else location.href = it.href;
   }
   function openPalette() {

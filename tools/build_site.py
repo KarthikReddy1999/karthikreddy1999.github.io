@@ -4,7 +4,6 @@
   src/framer   original Framer export, never edited
   src/kr       photos and screenshots
   src/ui       kr.css, kr.js (dock, skill rail, footer, palette) + vendored matter.js
-  src/resume.pdf
 
 Content lives in one place, tools/content.py (PROJECTS_DATA, TITLE, richtext...),
 and the site's own UI markup in tools/ui.py. This script reshapes the result for
@@ -179,7 +178,6 @@ def build(export):
     for d in ['assets', 'data']:
         shutil.copytree(export / d, OUT / d)
     build_runtime(export)
-    shutil.copyfile(REPO / 'src' / 'resume.pdf', OUT / 'resume.pdf')
     (OUT / '.nojekyll').write_text('')
 
     ids = C.item_ids()  # same ids build_cms() wrote
