@@ -90,9 +90,11 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 .kr-footer a { color: inherit; text-decoration: none; }
 .kr-footer .kr-muted { color: rgba(255, 255, 255, .55); }
 .kr-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.kr-social a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 16px;
+.kr-social a, .kr-social .kr-email { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 16px;
   border: 1px solid rgba(255, 255, 255, .18); transition: color .2s, border-color .2s, transform .25s var(--kr-ease); }
-.kr-social a:hover { color: var(--kr-amber); border-color: var(--kr-amber); transform: translateY(-2px); }
+.kr-social .kr-email { background: none; color: inherit; font: inherit; font-size: 16px; line-height: inherit; margin: 0; cursor: pointer; }
+.kr-social .kr-email .kr-i:last-child { width: 15px; height: 15px; opacity: .6; }
+.kr-social a:hover, .kr-social .kr-email:hover { color: var(--kr-amber); border-color: var(--kr-amber); transform: translateY(-2px); }
 .kr-social .kr-i { width: 18px; height: 18px; }
 
 .kr-footer .kr-giant { position: relative; display: flex; justify-content: center; margin: 64px 0 -1.6vw; font: 15vw/.8 var(--kr-bold); letter-spacing: -.05em; color: var(--kr-cream); user-select: none; white-space: nowrap; }

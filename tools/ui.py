@@ -43,7 +43,10 @@ ICONS = {
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     'github': '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/>',
     'linkedin': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
-    'x': '<path d="M4 4l16 16M20 4 4 20"/>',
+    # Official X logo (simple-icons), filled rather than stroked
+    'x': ('<path fill="currentColor" stroke="none" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33'
+          'l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/>'),
+    'copy': '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
 }
 
 
@@ -129,6 +132,8 @@ def toolbox():
 
 def footer():
     social = ''.join(f'<a href="{href}" target="_blank" rel="noopener">{icon(label.lower())}{label}</a>' for label, href in SOCIAL)
+    social += (f'<button class="kr-email" type="button" data-kr-copy="{e(C.EMAIL)}" aria-label="Copy email {e(C.EMAIL)}">'
+               f'{icon("mail")}<span>{e(C.EMAIL)}</span>{icon("copy")}</button>')
     letters = ''.join(f'<span style="--i:{i}" aria-hidden="true">{ch}</span>' for i, ch in enumerate('LET’S\u00a0TALK'))
     return (f'<footer class="kr-footer">'
             f'<nav class="kr-wrap kr-social" aria-label="Connect">{social}</nav>'

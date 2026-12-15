@@ -21,6 +21,9 @@
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
       .then(function () { say('Copied ' + text); }, function () { location.href = 'mailto:' + text; });
   }
+  $$('[data-kr-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { copy(b.getAttribute('data-kr-copy')); });
+  });
   $$('[data-kr-top]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
   });
