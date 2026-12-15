@@ -41,27 +41,15 @@
       if (!en.isIntersecting) return;
       en.target.classList.add('kr-seen');
       io.unobserve(en.target);
-      $$('[data-kr-count]', en.target).forEach(countUp);
     });
   }, { threshold: 0.2 });
-  $$('.kr-footer, .kr-impact').forEach(function (el) { io.observe(el); });
+  $$('.kr-footer').forEach(function (el) { io.observe(el); });
 
   /* the dock steps aside while the footer is on screen */
   var foot = $('.kr-footer');
   if (foot) new IntersectionObserver(function (en) {
     document.documentElement.classList.toggle('kr-at-footer', en[0].isIntersecting);
   }, { threshold: 0.05 }).observe(foot);
-
-  function countUp(el) {
-    var m = el.textContent.match(/^(\D*)([\d,.]+)(.*)$/);
-    if (!m || reduced) return;
-    var end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, t0 = performance.now();
-    (function tick(now) {
-      var k = Math.min(1, (now - t0) / 1200), v = end * (1 - Math.pow(1 - k, 3));
-      el.textContent = m[1] + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + m[3];
-      if (k < 1) requestAnimationFrame(tick);
-    })(t0);
-  }
 
   /* ------------------------------------------------------------ local clock */
   $$('[data-kr-clock]').forEach(function (t) {

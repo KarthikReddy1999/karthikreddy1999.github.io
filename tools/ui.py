@@ -1,5 +1,5 @@
 """The site's own UI on top of the Framer pages: right-side dock,
-impact, toolbox, footer, command palette, favicon, JSON-LD.
+toolbox, footer, command palette, favicon, JSON-LD.
 
 Everything is server-rendered from content.py's data (crawlers and recruiters
 without JS see it too); src/ui/kr.js only adds behaviour and kr.css the looks.
@@ -28,10 +28,6 @@ SKILLS = {
     'Tools': ['Kafka', 'Kibana', 'Elasticsearch', 'Grafana', 'Splunk', 'Workato', 'Pandas', 'Power BI'],
     'Frontend': ['React', 'Angular', 'Next.js'],
 }
-IMPACT = [('$2M', 'revenue impact from billing integrations at Hub Group'),
-          ('99.9%', 'uptime on the systems I ran in production'),
-          ('40,000+', 'organic visitors to Sociax, 2,000+ users'),
-          ('2y 9m', 'shipping software for US companies')]
 # Only used in the JSON-LD (search engines), not shown on the page
 SCHOOLS = ['Illinois Institute of Technology', 'Gitam University']
 CERTS = ['AWS Cloud Practitioner', 'AWS Developer Associate', 'Workato Automation Specialist']
@@ -65,7 +61,6 @@ DOODLES = {
     'star': '<path d="M12 2c.6 4.6 2.4 7 8 8-5.6 1-7.4 3.4-8 10-.6-6.6-2.4-9-8-10 5.6-1 7.4-3.4 8-8z"/>',
     'squiggle': '<path d="M2 14c3-6 5 6 8 0s5 6 8 0 4 2 4 2"/>',
     'heart': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    'arrow': '<path d="M3 17c5-9 11-11 17-9"/><path d="m15 4 5 4-4 5"/>',
     'spark': '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
 }
 
@@ -129,13 +124,6 @@ def script_json(data):
     return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
-def impact():
-    items = ''.join(f'<li><strong data-kr-count>{e(v)}</strong><span>{e(t)}</span></li>' for v, t in IMPACT)
-    return (f'<section class="kr-wrap kr-impact-sec" id="impact">'
-            f'<div class="kr-head"><p class="kr-eyebrow">Impact</p><h2>Numbers I can point to.</h2></div>'
-            f'<ul class="kr-impact">{items}</ul></section>')
-
-
 def toolbox():
     tags = ''.join(f'<span class="kr-tag" data-group="{e(g)}">{e(s)}</span>' for g, items in SKILLS.items() for s in items)
     legend = ''.join(f'<li data-group="{e(g)}">{e(g)}</li>' for g in SKILLS)
@@ -153,14 +141,11 @@ def footer():
     contact = (f'<li><button type="button" class="kr-copy" data-kr-copy="{C.EMAIL}">{C.EMAIL}<span>Copy</span></button></li>'
                f'<li class="kr-muted">{CITY} · <time data-kr-clock="{TZ}">IST</time></li>'
                f'<li><span class="kr-status"><i class="kr-live"></i>{STATUS}</span></li>')
-    letters = ''.join(f'<span style="--i:{i}">{ch}</span>' for i, ch in enumerate('KARTHIK'))
+    letters = ''.join(f'<span style="--i:{i}" aria-hidden="true">{ch}</span>' for i, ch in enumerate('LET’S\u00a0TALK'))
     return (f'<footer class="kr-footer">'
-            f'<div class="kr-wrap kr-footer-top">'
-            f'<div class="kr-cta"><p class="kr-eyebrow">Hiring for a full-stack or AI role?</p>'
-            f'<a class="kr-cta-big" href="mailto:{C.EMAIL}">Let’s talk {doodle("arrow", "kr-cta-arrow")}</a></div>'
-            f'<div class="kr-cols">{col("Navigation", nav)}{col("Work", work)}{col("Connect", social)}{col("Contact", contact)}</div></div>'
-            f'<div class="kr-giant" aria-hidden="true">{letters}'
-            f'{doodle("star", "kr-d1")}{doodle("squiggle", "kr-d2")}{doodle("heart", "kr-d3")}{doodle("spark", "kr-d4")}{doodle("star", "kr-d5")}</div>'
+            f'<div class="kr-wrap kr-cols">{col("Navigation", nav)}{col("Work", work)}{col("Connect", social)}{col("Contact", contact)}</div>'
+            f'<a class="kr-giant" href="mailto:{C.EMAIL}" aria-label="Let’s talk, email {C.EMAIL}">{letters}'
+            f'{doodle("star", "kr-d1")}{doodle("squiggle", "kr-d2")}{doodle("heart", "kr-d3")}{doodle("spark", "kr-d4")}{doodle("star", "kr-d5")}</a>'
             f'<div class="kr-wrap kr-bottom"><p>© {date.today().year} {e(NAME)}</p>'
             f'<p class="kr-muted">Built and hand-tuned by me · Press <kbd>⌘K</kbd> anywhere</p>'
             f'<a href="#" data-kr-top>Back to top ↑</a></div></footer>')
@@ -191,7 +176,7 @@ def inject(s, page):
     head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css">{C.STYLE}'
             f'<script type="application/ld+json">{json_ld()}</script>')
     body = ('<div class="kr-progress" aria-hidden="true"></div>' + dock(page)
-            + (impact() if page in ('home', 'about') else '') + (toolbox() if page == 'home' else '') + footer()
+            + (toolbox() if page == 'home' else '') + footer()
             + f'<script type="application/json" id="kr-data">{script_json(palette_data())}</script>'
             + f'<script src="/{OUT_DIR}matter.min.js" defer></script><script src="/{OUT_DIR}kr.js" defer></script>')
     s = C.replace_all(s, [('</head>', head + '</head>')], page)
