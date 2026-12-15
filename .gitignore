@@ -7,7 +7,7 @@ dist/
 coverage/
 
 # env files
-#.env
+.env
 .env.local
 .env.*.local
 
