@@ -1625,7 +1625,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: pt,
-                range: { from: 1079, to: 1995 },
+                range: { from: 1079, to: 2005 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1635,7 +1635,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: mt,
-                range: { from: 1995, to: 2194 },
+                range: { from: 2005, to: 2204 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1645,7 +1645,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: ht,
-                range: { from: 2194, to: 2732 },
+                range: { from: 2204, to: 2742 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1655,7 +1655,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: gt,
-                range: { from: 2732, to: 2941 },
+                range: { from: 2742, to: 2951 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1665,7 +1665,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: _t,
-                range: { from: 2941, to: 3087 },
+                range: { from: 2951, to: 3097 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1675,7 +1675,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: vt,
-                range: { from: 3087, to: 8848 },
+                range: { from: 3097, to: 8858 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1685,7 +1685,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: yt,
-                range: { from: 8848, to: 9047 },
+                range: { from: 8858, to: 9057 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1695,7 +1695,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: bt,
-                range: { from: 9047, to: 9256 },
+                range: { from: 9057, to: 9266 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1705,7 +1705,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: xt,
-                range: { from: 9256, to: 9450 },
+                range: { from: 9266, to: 9460 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1715,7 +1715,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: Z,
-                range: { from: 9450, to: 9626 },
+                range: { from: 9460, to: 9636 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1725,7 +1725,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: St,
-                range: { from: 9626, to: 9837 },
+                range: { from: 9636, to: 9847 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1735,7 +1735,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: Ct,
-                range: { from: 9837, to: 9983 },
+                range: { from: 9847, to: 9993 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1745,7 +1745,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: wt,
-                range: { from: 9983, to: 10360 },
+                range: { from: 9993, to: 10370 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
@@ -1755,7 +1755,7 @@ var q,
                 collation: X,
                 collectionSchema: J,
                 fieldNames: Tt,
-                range: { from: 10360, to: 10560 },
+                range: { from: 10370, to: 10570 },
                 url: new URL(
                   `./Tq4iFPNqU-indexes-default-0.framercms`,
                   `https://framerusercontent.com/modules/m8QYXFcKFafTNG8qLlPC/6tso6NuU7c5gRGNtCxJj/Tq4iFPNqU.js`
