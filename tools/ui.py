@@ -132,8 +132,9 @@ def toolbox():
 
 def footer():
     social = ''.join(f'<a href="{href}" target="_blank" rel="noopener">{icon(label.lower())}{label}</a>' for label, href in SOCIAL)
-    social += (f'<button class="kr-email" type="button" data-kr-copy="{e(C.EMAIL)}" aria-label="Copy email {e(C.EMAIL)}">'
-               f'{icon("mail")}<span>{e(C.EMAIL)}</span>{icon("copy")}</button>')
+    # Same <a> pill as the others; kr.js turns the click into "copy" (mailto is the no-JS fallback)
+    social += (f'<a href="mailto:{e(C.EMAIL)}" data-kr-copy="{e(C.EMAIL)}" title="Click to copy">'
+               f'{icon("mail")}{e(C.EMAIL)}{icon("copy")}</a>')
     letters = ''.join(f'<span style="--i:{i}" aria-hidden="true">{ch}</span>' for i, ch in enumerate('LET’S\u00a0TALK'))
     return (f'<footer class="kr-footer">'
             f'<nav class="kr-wrap kr-social" aria-label="Connect">{social}</nav>'
@@ -163,14 +164,20 @@ def json_ld():
     return script_json(person)
 
 
+def version(name):
+    """Content hash for cache-busting, so a deploy is visible without a hard refresh."""
+    import hashlib
+    return hashlib.sha1((UI / name).read_bytes()).hexdigest()[:8]
+
+
 def inject(s, page):
     """Add the UI to one exported page. page: home | about | projects | project."""
-    head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css">{C.STYLE}'
+    head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css?v={version("kr.css")}">{C.STYLE}'
             f'<script type="application/ld+json">{json_ld()}</script>')
     body = ('<div class="kr-progress" aria-hidden="true"></div>' + dock(page)
             + (toolbox() if page == 'home' else '') + footer()
             + f'<script type="application/json" id="kr-data">{script_json(palette_data())}</script>'
-            + f'<script src="/{OUT_DIR}matter.min.js" defer></script><script src="/{OUT_DIR}kr.js" defer></script>')
+            + f'<script src="/{OUT_DIR}matter.min.js" defer></script><script src="/{OUT_DIR}kr.js?v={version("kr.js")}" defer></script>')
     s = C.replace_all(s, [('</head>', head + '</head>')], page)
     marker = '<!-- Start of bodyEnd -->'
     assert s.count(marker) == 1, page

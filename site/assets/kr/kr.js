@@ -17,12 +17,26 @@
     clearTimeout(say.t);
     say.t = setTimeout(function () { toast.classList.remove('kr-show'); }, 1800);
   }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
   function copy(text) {
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-      .then(function () { say('Copied ' + text); }, function () { location.href = 'mailto:' + text; });
+    var done = function () { say('Copied ' + text); };
+    var fallback = function () { if (legacyCopy(text)) done(); else location.href = 'mailto:' + text; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
   }
   $$('[data-kr-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { copy(b.getAttribute('data-kr-copy')); });
+    b.addEventListener('click', function (ev) { ev.preventDefault(); copy(b.getAttribute('data-kr-copy')); });
   });
   $$('[data-kr-top]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
