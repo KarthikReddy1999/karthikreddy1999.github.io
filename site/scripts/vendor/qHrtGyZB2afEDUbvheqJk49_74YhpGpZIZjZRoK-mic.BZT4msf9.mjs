@@ -2345,7 +2345,7 @@ e(() => {
                                     animate: !0,
                                     animationTrigger: `onLoad`,
                                     background: `rgba(255, 249, 242, 0)`,
-                                    blue: `rgb(23, 207, 105)`,
+                                    blue: `rgb(30, 58, 138)`,
                                     bluePlacement: { rotation: 90, scale: 0.85, x: -40, y: -150 },
                                     customLine1: [],
                                     customLine2: [],
@@ -2376,9 +2376,9 @@ e(() => {
                                     line2Gradient: {
                                       angle: 20,
                                       enabled: !0,
-                                      end: `rgb(97, 250, 166)`,
-                                      middle: `rgb(23, 207, 105)`,
-                                      start: `rgb(23, 207, 105)`,
+                                      end: `rgb(79, 109, 222)`,
+                                      middle: `rgb(30, 58, 138)`,
+                                      start: `rgb(30, 58, 138)`,
                                     },
                                     line3Gradient: {
                                       angle: 35,

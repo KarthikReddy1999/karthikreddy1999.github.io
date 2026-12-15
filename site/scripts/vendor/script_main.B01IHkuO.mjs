@@ -2297,7 +2297,7 @@ var dn,
               qxTvv_EBh: c,
               ...l
             } = Dn(e),
-            u = be(`3761207999`, En);
+            u = be(`3761207643`, En);
           return p(Tn, {
             ...l,
             className: H(`framer-KIxjp`, r),
@@ -3571,7 +3571,7 @@ var Cr,
                                     rendersWithMotion: !0,
                                     scopeId: `YRe_9GUXs`,
                                     children: p(Z, {
-                                      bSXbFsRta: `#kr-hide`,
+                                      bSXbFsRta: `instagram.com`,
                                       height: `100%`,
                                       id: `ME3tSTdZz`,
                                       layoutId: `ME3tSTdZz`,
@@ -3676,7 +3676,7 @@ var Cr,
                           animate: !0,
                           animationTrigger: `inView`,
                           background: `rgba(255, 249, 242, 0)`,
-                          blue: `rgb(23, 207, 105)`,
+                          blue: `rgb(30, 58, 138)`,
                           bluePlacement: { rotation: 90, scale: 0.85, x: -110, y: -150 },
                           customLine1: [],
                           customLine2: [],

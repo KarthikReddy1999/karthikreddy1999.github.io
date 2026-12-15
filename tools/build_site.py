@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Build site/ (what GitHub Pages serves) from the customised Framer export.
+"""Build site/ (what GitHub Pages serves). Self-contained: everything comes from src/.
 
-Content lives in one place, the export's customize.py (PROJECTS_DATA, TITLE,
-richtext...). This script only reshapes the export for GitHub Pages:
+  src/framer   original Framer export, never edited
+  src/kr       photos and screenshots
+  src/ui       kr.css, kr.js (dock, skill rail, footer, palette) + vendored matter.js
+  src/resume.pdf
+
+Content lives in one place, tools/content.py (PROJECTS_DATA, TITLE, richtext...),
+and the site's own UI markup in tools/ui.py. This script reshapes the result for
+GitHub Pages:
 
   * clean URLs as folders: /about-me/, /projects/, /projects/<slug>/
   * every local URL root-absolute, and the Framer router told to build
@@ -10,18 +16,15 @@ richtext...). This script only reshapes the export for GitHub Pages:
   * server-rendered HTML filled with the real projects (it is what crawlers and
     no-JS visitors see before hydration)
 
-    python3 tools/build_site.py /path/to/framer-export resume.pdf
-    python3 tools/check_site.py site
+    python3 tools/build_site.py && python3 tools/check_site.py site
 """
-import html, json, re, shutil, sys
+import html, json, re, shutil, tempfile
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+import content as C
+
+REPO = C.REPO
 OUT = REPO / 'site'
-EXPORT = Path(sys.argv[1]).resolve()
-RESUME_PDF = Path(sys.argv[2]).resolve()
-sys.path.insert(0, str(EXPORT))
-import customize as C  # noqa: E402  (the export's single source of content)
 
 SITE_URL = 'https://karthikreddy1999.github.io'
 PAGES = {'index.html': '', 'subpages/about-me.html': 'about-me', 'subpages/projects.html': 'projects'}
@@ -150,8 +153,8 @@ def finish_page(s, url_path):
     return re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{url}', s)
 
 
-def build_runtime():
-    shutil.copytree(EXPORT / 'scripts', OUT / 'scripts')
+def build_runtime(export):
+    shutil.copytree(export / 'scripts', OUT / 'scripts')
     for rel, old, new in [
         (FRAMER, 'relative: s = !0,', 'relative: s = !1,'),  # router builds /about-me, never ../about-me
         (C.MAIN, 'https://affinitty.framer.website', SITE_URL),
@@ -163,24 +166,30 @@ def build_runtime():
 
 
 def main():
+    with tempfile.TemporaryDirectory() as tmp:
+        export = Path(tmp)
+        assert sorted(C.customize(export)) == sorted(PAGES), 'page list out of sync'
+        build(export)
+
+
+def build(export):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     for d in ['assets', 'data']:
-        shutil.copytree(EXPORT / d, OUT / d)
-    build_runtime()
-    shutil.copyfile(RESUME_PDF, OUT / 'resume.pdf')
+        shutil.copytree(export / d, OUT / d)
+    build_runtime(export)
+    shutil.copyfile(REPO / 'src' / 'resume.pdf', OUT / 'resume.pdf')
     (OUT / '.nojekyll').write_text('')
 
-    src = C.r_items(C.orig('data/Tq4iFPNqU-chunk-default-0.framercms', binary=True))
-    ids = [it['id'][1] for it in src] + ['kR5trArt9']  # same ids build_cms() wrote
+    ids = C.item_ids()  # same ids build_cms() wrote
     for rel, url_path in PAGES.items():
-        s = (EXPORT / rel).read_text()
+        s = (export / rel).read_text()
         if rel in ('index.html', 'subpages/projects.html'):
             if rel != 'index.html':
                 s = add_extra_cards(s)
             s, n = fill_cards(s, rel)
-            assert n == (9 if rel == 'index.html' else 3 * len(C.PROJECTS_DATA) - 3), (rel, n)
+            assert n == (9 if rel == 'index.html' else 3 * len(TEMPLATE_SLUGS)), (rel, n)
         elif url_path.startswith('projects/'):
             i = next(k for k, p in enumerate(C.PROJECTS_DATA) if url_path == f'projects/{p["slug"]}')
             s = fill_detail(s, C.PROJECTS_DATA[i], ids[i])
