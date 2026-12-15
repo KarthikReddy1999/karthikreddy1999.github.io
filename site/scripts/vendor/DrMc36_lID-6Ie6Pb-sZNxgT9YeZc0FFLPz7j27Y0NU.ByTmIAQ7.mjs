@@ -145,7 +145,7 @@ e(() => {
                                       scopeId: `hXvtk5niM`,
                                       children: i(I, {
                                         DGSKZCOkB: {
-                                          borderColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                                          borderColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                                           borderStyle: `solid`,
                                           borderWidth: 1.3,
                                         },
@@ -281,7 +281,7 @@ e(() => {
                                       angle: 15,
                                       enabled: !1,
                                       end: `rgb(215, 255, 0)`,
-                                      middle: `rgb(48, 209, 88)`,
+                                      middle: `rgb(79, 109, 222)`,
                                       start: `rgb(0, 199, 190)`,
                                     },
                                     line6Gradient: {

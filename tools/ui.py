@@ -15,8 +15,7 @@ OUT_DIR = 'assets/kr/'  # where kr.css, kr.js and matter.min.js are published
 FAVICON = C.IMG + 'kr/favicon'
 
 NAME, SHORT = 'Karthik Reddy Ereddy', 'Karthik Reddy'
-ROLE, CITY, TZ = 'Full-Stack & AI Engineer', 'Hyderabad, India', 'Asia/Kolkata'
-STATUS = 'Available immediately'
+ROLE = 'Full-Stack & AI Engineer'
 
 # From the résumé (src/resume.pdf)
 SKILLS = {
@@ -60,7 +59,7 @@ def icon(name):
 DOODLES = {
     'star': '<path d="M12 2c.6 4.6 2.4 7 8 8-5.6 1-7.4 3.4-8 10-.6-6.6-2.4-9-8-10 5.6-1 7.4-3.4 8-8z"/>',
     'squiggle': '<path d="M2 14c3-6 5 6 8 0s5 6 8 0 4 2 4 2"/>',
-    'heart': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    'arrow': '<path d="M4 18C8 8 14 5 20 6"/><path d="m15 3 5 3-3 5"/>',
     'spark': '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
 }
 
@@ -113,9 +112,7 @@ def dock(page):
         f'<a class="kr-dock-link" href="{href}" data-key="{key}"{" aria-current=page" if key == page else ""}'
         f'{" target=_blank rel=noopener" if key == "resume" else ""}>{icon(key)}<span class="kr-tip">{label}</span></a>'
         for label, href, key in NAV)
-    return (f'<nav class="kr-dock" aria-label="Main">'
-            f'<a class="kr-dock-me" href="/" aria-label="{e(SHORT)}, home"><span>KR</span><i class="kr-live" title="{STATUS}"></i></a>'
-            f'<span class="kr-dock-sep"></span>{links}<span class="kr-dock-sep"></span>'
+    return (f'<nav class="kr-dock" aria-label="Main">{links}<span class="kr-dock-sep"></span>'
             f'<button class="kr-dock-link" type="button" data-kr-palette>{icon("search")}<span class="kr-tip">Search <kbd>⌘K</kbd></span></button>'
             f'</nav>')
 
@@ -134,20 +131,13 @@ def toolbox():
 
 
 def footer():
-    col = lambda title, items: f'<div class="kr-col"><p class="kr-col-title">{title}</p><ul>{items}</ul></div>'
-    nav = ''.join(f'<li><a href="{href}">{label}</a></li>' for label, href, _ in NAV)
-    work = ''.join(f'<li><a href="/projects/{p["slug"]}">{e(p["title"])}</a></li>' for p in C.PROJECTS_DATA)
-    social = ''.join(f'<li><a href="{href}" target="_blank" rel="noopener">{label} ↗</a></li>' for label, href in SOCIAL)
-    contact = (f'<li><button type="button" class="kr-copy" data-kr-copy="{C.EMAIL}">{C.EMAIL}<span>Copy</span></button></li>'
-               f'<li class="kr-muted">{CITY} · <time data-kr-clock="{TZ}">IST</time></li>'
-               f'<li><span class="kr-status"><i class="kr-live"></i>{STATUS}</span></li>')
+    social = ''.join(f'<a href="{href}" target="_blank" rel="noopener">{icon(label.lower())}{label}</a>' for label, href in SOCIAL)
     letters = ''.join(f'<span style="--i:{i}" aria-hidden="true">{ch}</span>' for i, ch in enumerate('LET’S\u00a0TALK'))
     return (f'<footer class="kr-footer">'
-            f'<div class="kr-wrap kr-cols">{col("Navigation", nav)}{col("Work", work)}{col("Connect", social)}{col("Contact", contact)}</div>'
+            f'<nav class="kr-wrap kr-social" aria-label="Connect">{social}</nav>'
             f'<a class="kr-giant" href="mailto:{C.EMAIL}" aria-label="Let’s talk, email {C.EMAIL}">{letters}'
-            f'{doodle("star", "kr-d1")}{doodle("squiggle", "kr-d2")}{doodle("heart", "kr-d3")}{doodle("spark", "kr-d4")}{doodle("star", "kr-d5")}</a>'
+            f'{doodle("star", "kr-d1")}{doodle("squiggle", "kr-d2")}{doodle("arrow", "kr-d3")}{doodle("spark", "kr-d4")}{doodle("star", "kr-d5")}</a>'
             f'<div class="kr-wrap kr-bottom"><p>© {date.today().year} {e(NAME)}</p>'
-            f'<p class="kr-muted">Built and hand-tuned by me · Press <kbd>⌘K</kbd> anywhere</p>'
             f'<a href="#" data-kr-top>Back to top ↑</a></div></footer>')
 
 

@@ -584,7 +584,7 @@ var H,
                           children: s(O, {
                             colors: [
                               `var(--token-e1510d18-7953-4efa-8767-d3cb45534d35, rgb(244, 172, 40))`,
-                              `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                              `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                               `var(--token-040d3d86-1538-4ae9-a142-5059428f767b, rgb(132, 39, 222))`,
                             ],
                             direction: `bottom`,

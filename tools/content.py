@@ -473,7 +473,9 @@ GITHUB_ICON = ('<svg display="block" role="presentation" viewBox="0 0 24 24" xml
 
 
 # Template colours swapped everywhere they appear (modules and server-rendered HTML)
-COLOR_SWAPS = [('rgb(23, 207, 105)', NAVY), ('rgb(97, 250, 166)', NAVY_LIGHT)]
+COLOR_SWAPS = [('rgb(23, 207, 105)', NAVY), ('rgb(97, 250, 166)', NAVY_LIGHT),
+               ('rgb(3, 151, 84)', NAVY), ('#039754', '#1e3a8a'),  # the template's green token
+               ('rgb(48, 209, 88)', NAVY_LIGHT)]  # green stop in the unused ribbon presets
 # {p} is the page's relative prefix ('' on index.html, '../' on subpages)
 FAVICON_LINKS = [
     ('<link href="{p}assets/images/zPBd8taz0yjCco6HxR9xx4zqRlk.png" rel="icon" media="(prefers-color-scheme: light)">',

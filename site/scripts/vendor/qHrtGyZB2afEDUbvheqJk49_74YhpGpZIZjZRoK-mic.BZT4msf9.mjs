@@ -950,12 +950,12 @@ var Pe,
                           layoutId: `pptCDOiw7`,
                           style: {
                             "--border-bottom-width": `2px`,
-                            "--border-color": `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                            "--border-color": `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                             "--border-left-width": `2px`,
                             "--border-right-width": `2px`,
                             "--border-style": `solid`,
                             "--border-top-width": `2px`,
-                            backgroundColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                            backgroundColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                             borderBottomLeftRadius: 24,
                             borderBottomRightRadius: 24,
                             borderTopLeftRadius: 24,
@@ -2399,7 +2399,7 @@ e(() => {
                                       angle: 15,
                                       enabled: !1,
                                       end: `rgb(215, 255, 0)`,
-                                      middle: `rgb(48, 209, 88)`,
+                                      middle: `rgb(79, 109, 222)`,
                                       start: `rgb(0, 199, 190)`,
                                     },
                                     line6Gradient: {
@@ -3425,7 +3425,7 @@ e(() => {
                                         scopeId: `mFOF3J6qv`,
                                         children: s(U, {
                                           DGSKZCOkB: {
-                                            borderColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                                            borderColor: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                                             borderStyle: `solid`,
                                             borderWidth: 1.3,
                                           },
@@ -3565,8 +3565,8 @@ e(() => {
                                         surface: `var(--token-ff14f010-34c5-4ada-b047-4cbbbdde5f72, rgb(255, 255, 255))`,
                                       },
                                       {
-                                        accent: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
-                                        border: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(3, 151, 84))`,
+                                        accent: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
+                                        border: `var(--token-3886f447-d2f4-4544-8901-fa714ec88a15, rgb(30, 58, 138))`,
                                         company: `AI.HYR`,
                                         current: !0,
                                         description: `Building AI agent pipelines on Gemini and Azure OpenAI that automate recruitment intelligence, from skill-ontology generation to semantic resume matching.`,

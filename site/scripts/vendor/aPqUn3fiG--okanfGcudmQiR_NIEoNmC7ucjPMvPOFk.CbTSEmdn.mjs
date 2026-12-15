@@ -467,7 +467,7 @@ e(() => {
                                       angle: 15,
                                       enabled: !1,
                                       end: `rgb(215, 255, 0)`,
-                                      middle: `rgb(48, 209, 88)`,
+                                      middle: `rgb(79, 109, 222)`,
                                       start: `rgb(0, 199, 190)`,
                                     },
                                     line6Gradient: {

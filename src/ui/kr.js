@@ -21,7 +21,6 @@
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
       .then(function () { say('Copied ' + text); }, function () { location.href = 'mailto:' + text; });
   }
-  $$('[data-kr-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.dataset.krCopy); }); });
   $$('[data-kr-top]').forEach(function (a) {
     a.addEventListener('click', function (ev) { ev.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
   });
@@ -50,12 +49,6 @@
   if (foot) new IntersectionObserver(function (en) {
     document.documentElement.classList.toggle('kr-at-footer', en[0].isIntersecting);
   }, { threshold: 0.05 }).observe(foot);
-
-  /* ------------------------------------------------------------ local clock */
-  $$('[data-kr-clock]').forEach(function (t) {
-    var fmt = new Intl.DateTimeFormat('en-US', { timeZone: t.dataset.krClock, hour: 'numeric', minute: '2-digit' });
-    (function tick() { t.textContent = fmt.format(new Date()) + ' IST'; setTimeout(tick, 30000); })();
-  });
 
   /* --------------------------------------- toolbox: tags that fall and drag */
   var pit = $('[data-kr-physics]');
