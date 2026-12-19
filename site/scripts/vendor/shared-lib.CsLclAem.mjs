@@ -1079,7 +1079,7 @@ function j(e, t) {
     description: `Karthik Reddy builds web products end to end and the AI pipelines behind them. Three years across US logistics, enterprise software, research and AI agents for recruiting.`,
     favicon: `/assets/images/kr/favicon.png`,
     robots: `max-image-preview:large`,
-    socialImage: `/assets/images/kr/social-preview.png`,
+    socialImage: `/assets/images/kr/social-preview.jpg`,
     title: `Karthik Reddy | Full-Stack & AI Engineer`,
   };
 }

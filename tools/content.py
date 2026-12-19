@@ -527,7 +527,7 @@ def customize(out):
 
     write(out, SHARED, replace_all(orig(SHARED), common[5:7], 'shared')
           .replace('https://framerusercontent.com/assets/zPBd8taz0yjCco6HxR9xx4zqRlk.png', '/' + IMG + 'kr/favicon.png')
-          .replace('https://framerusercontent.com/assets/uKkDPQ7WpZUCBkO5CRsAWZf3A8.png', '/' + IMG + 'kr/social-preview.png'))
+          .replace('https://framerusercontent.com/assets/uKkDPQ7WpZUCBkO5CRsAWZf3A8.png', '/' + IMG + 'kr/social-preview.jpg'))
 
     write(out, DETAIL, orig(DETAIL).replace('children: `Timeline`', 'children: `Year`').replace('children: `Team`', 'children: `Stack`'))
     write(out, PROJECTS, orig(PROJECTS).replace('{ dateStyle: `medium`, timeZone: `UTC` }', '{ year: `numeric`, timeZone: `UTC` }'))
@@ -538,7 +538,7 @@ def customize(out):
             f.write_text(replace_all(t, COLOR_SWAPS, f.name, strict=False))
 
     # HTML: same swaps (best effort, hydration renders the rest), CSS, CMS shim, the site's own UI
-    html_swaps = common + swaps_home() + swaps_about() + COLOR_SWAPS + [('uKkDPQ7WpZUCBkO5CRsAWZf3A8.png', 'kr/social-preview.png')]
+    html_swaps = common + swaps_home() + swaps_about() + COLOR_SWAPS + [('uKkDPQ7WpZUCBkO5CRsAWZf3A8.png', 'kr/social-preview.jpg')]
     pages = []
     for path in OLD_PAGES:
         if path.startswith('subpages/projects_') and 'signalflow' not in path:
