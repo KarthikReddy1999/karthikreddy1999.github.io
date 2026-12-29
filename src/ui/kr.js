@@ -67,6 +67,39 @@
     document.documentElement.classList.toggle('kr-at-footer', en[0].isIntersecting);
   }, { threshold: 0.05 }).observe(foot);
 
+  /* ----------------------------- align About page doodles to journey section */
+  var aboutDoodles = $('.kr-about-doodles');
+  function findJourney() {
+    var secs = $$('.journey-section');
+    for (var i = 0; i < secs.length; i++) {
+      var r = secs[i].getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return secs[i];
+    }
+    return null;
+  }
+  function syncAboutDoodles() {
+    if (!aboutDoodles) return;
+    var sec = findJourney();
+    if (!sec) { aboutDoodles.style.display = 'none'; return; }
+    aboutDoodles.style.display = '';
+    var bodyRect = document.body.getBoundingClientRect();
+    var r = sec.getBoundingClientRect();
+    aboutDoodles.style.top = (r.top - bodyRect.top) + 'px';
+    aboutDoodles.style.left = (r.left - bodyRect.left) + 'px';
+    aboutDoodles.style.width = r.width + 'px';
+    aboutDoodles.style.right = 'auto';
+    aboutDoodles.style.height = r.height + 'px';
+  }
+  if (aboutDoodles) {
+    syncAboutDoodles();
+    addEventListener('resize', syncAboutDoodles, { passive: true });
+    addEventListener('load', syncAboutDoodles);
+    setTimeout(syncAboutDoodles, 400);
+    setTimeout(syncAboutDoodles, 1200);
+    var secEl = findJourney();
+    if (secEl && window.ResizeObserver) new ResizeObserver(syncAboutDoodles).observe(secEl);
+  }
+
   /* --------------------------------------- toolbox: tags that fall and drag */
   var pit = $('[data-kr-physics]');
   function startPhysics() {

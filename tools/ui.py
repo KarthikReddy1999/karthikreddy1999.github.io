@@ -66,17 +66,18 @@ def doodle(name, cls):
 
 
 def about_doodles():
-    """Hand-drawn coding/working margin doodles for the About Me page (outside #main)."""
+    """Hand-drawn coding/working doodles aligned over the About Me experience timeline (outside #main)."""
     items = [
         ('code', 'kr-ad kr-ad-code'),
-        ('coffee', 'kr-ad kr-ad-coffee'),
         ('star', 'kr-ad kr-ad-star1'),
+        ('coffee', 'kr-ad kr-ad-coffee'),
+        ('squiggle', 'kr-ad kr-ad-squiggle'),
         ('laptop', 'kr-ad kr-ad-laptop'),
-        ('plane', 'kr-ad kr-ad-plane'),
+        ('spark', 'kr-ad kr-ad-spark'),
         ('nodes', 'kr-ad kr-ad-nodes'),
+        ('plane', 'kr-ad kr-ad-plane'),
         ('term', 'kr-ad kr-ad-term'),
         ('bulb', 'kr-ad kr-ad-bulb'),
-        ('squiggle', 'kr-ad kr-ad-squiggle'),
     ]
     return '<div class="kr-about-doodles" aria-hidden="true">' + ''.join(doodle(n, c) for n, c in items) + '</div>'
 
