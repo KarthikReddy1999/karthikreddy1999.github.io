@@ -10,29 +10,16 @@ from datetime import date
 
 import content as C
 import fetch_contributions as FC
+import seo
 
 UI = C.REPO / 'src' / 'ui'
 OUT_DIR = 'assets/kr/'  # where kr.css, kr.js, matter.min.js and contributions.min.js are published
 VENDOR = ['vendor/matter.min.js', 'vendor/contributions.min.js']
 FAVICON = C.IMG + 'kr/favicon'
 
-NAME, SHORT = 'Karthik Reddy Ereddy', 'Karthik Reddy'
-ROLE = 'Full-Stack & AI Engineer'
-
-SKILLS = {
-    'Languages': ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
-    'Backend': ['Node.js', 'Express', 'Spring Boot', 'Flask', 'FastAPI', 'REST APIs', 'Microservices'],
-    'AI': ['LangChain', 'Gemini', 'Claude', 'GPT', 'Azure OpenAI', 'Embeddings', 'AI agents'],
-    'Data': ['MongoDB', 'PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'DynamoDB', 'Supabase', 'Redis'],
-    'Cloud': ['AWS', 'Azure', 'Docker', 'Kubernetes', 'OpenShift', 'Jenkins', 'GitLab CI/CD'],
-    'Tools': ['Kafka', 'Kibana', 'Elasticsearch', 'Grafana', 'Splunk', 'Workato', 'Pandas', 'Power BI'],
-    'Frontend': ['React', 'Angular', 'Next.js'],
-}
-# Only used in the JSON-LD (search engines), not shown on the page
-SCHOOLS = ['Illinois Institute of Technology', 'Gitam University']
-CERTS = ['AWS Cloud Practitioner', 'AWS Developer Associate', 'Workato Automation Specialist']
+NAME, SHORT, ROLE = C.NAME, C.SHORT, C.ROLE
+SKILLS, SCHOOLS, CERTS, SOCIAL = C.SKILLS, C.SCHOOLS, C.CERTS, C.SOCIAL
 NAV = [('Home', '/', 'home'), ('About', '/about-me', 'about'), ('Projects', '/projects', 'projects')]
-SOCIAL = [('GitHub', C.GITHUB), ('LinkedIn', C.LINKEDIN), ('X', C.X)]
 
 e = lambda t: html.escape(str(t))
 
@@ -109,18 +96,44 @@ def write_assets(out):
 
 
 # ------------------------------------------------------------------ markup
-def dock(page):
-    links = ''.join(
+def nav_link(page):
+    return ''.join(
         f'<a class="kr-dock-link" href="{href}" data-key="{key}"{" aria-current=page" if key == page else ""}'
         f'>{icon(key)}<span class="kr-tip">{label}</span></a>'
         for label, href, key in NAV)
-    return (f'<nav class="kr-dock" aria-label="Main">{links}<span class="kr-dock-sep"></span>'
+
+
+def social_items(cls):
+    """GitHub, LinkedIn, X and a copy-email button as icon links (tooltip + aria-label)."""
+    out = [f'<a class="{cls}" href="{href}" target="_blank" rel="noopener me" aria-label="{label}">'
+           f'{icon(label.lower())}<span class="kr-tip">{label}</span></a>' for label, href in SOCIAL]
+    out.append(f'<button class="{cls}" type="button" data-kr-copy="{e(C.EMAIL)}" aria-label="Copy email">'
+               f'{icon("mail")}<span class="kr-tip">Copy email</span></button>')
+    return ''.join(out)
+
+
+def dock(page):
+    return (f'<nav class="kr-dock" aria-label="Main">{nav_link(page)}<span class="kr-dock-sep"></span>'
             f'<button class="kr-dock-link" type="button" data-kr-palette>{icon("search")}<span class="kr-tip">Search <kbd>⌘K</kbd></span></button>'
             f'</nav>')
 
 
+def corner():
+    """Fixed top-left and top-right social pills on every page (GitHub, LinkedIn, X, copy email)."""
+    left = f'<nav class="kr-corner kr-corner-left" aria-label="Social links">{social_items("kr-corner-link")}</nav>'
+    right = f'<nav class="kr-corner kr-corner-right" aria-label="Social links (top right)">{social_items("kr-corner-link")}</nav>'
+    return left + right
+
+
 def script_json(data):
     return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
+TOOLBOX_LEDE = (
+    'I build full-stack products and microservices with Python, TypeScript, React, Next.js, Node.js, Java, Spring Boot, '
+    'FastAPI and REST APIs, and generative AI agent pipelines with LangChain, RAG, embeddings, semantic search, '
+    'Azure OpenAI, Gemini and Claude. Data lives in PostgreSQL, MongoDB, Redis, Kafka and DynamoDB; everything ships '
+    'on AWS and Azure with Docker, Kubernetes and CI/CD.')
 
 
 def toolbox():
@@ -128,6 +141,7 @@ def toolbox():
     legend = ''.join(f'<li data-group="{e(g)}">{e(g)}</li>' for g in SKILLS)
     return (f'<section class="kr-wrap kr-toolbox" id="stack">'
             f'<div class="kr-head"><p class="kr-eyebrow">Toolbox</p><h2>Things I build with. Go on, throw them around.</h2>'
+            f'<p class="kr-lede">{e(TOOLBOX_LEDE)}</p>'
             f'<ul class="kr-legend">{legend}</ul></div>'
             f'<div class="kr-pit" data-kr-physics>{tags}</div></section>')
 
@@ -208,7 +222,7 @@ def activity():
 
 
 def footer():
-    social = ''.join(f'<a href="{href}" target="_blank" rel="noopener">{icon(label.lower())}{label}</a>' for label, href in SOCIAL)
+    social = ''.join(f'<a href="{href}" target="_blank" rel="noopener me">{icon(label.lower())}{label}</a>' for label, href in SOCIAL)
     # Same <a> pill as the others; kr.js turns the click into "copy" (mailto is the no-JS fallback)
     social += (f'<a href="mailto:{e(C.EMAIL)}" data-kr-copy="{e(C.EMAIL)}" title="Click to copy">'
                f'{icon("mail")}{e(C.EMAIL)}{icon("copy")}</a>')
@@ -217,7 +231,7 @@ def footer():
             f'<nav class="kr-wrap kr-social" aria-label="Connect">{social}</nav>'
             f'<a class="kr-giant" href="mailto:{C.EMAIL}" aria-label="Let’s talk, email {C.EMAIL}">{letters}'
             f'{doodle("star", "kr-d1")}{doodle("squiggle", "kr-d2")}{doodle("arrow", "kr-d3")}{doodle("spark", "kr-d4")}{doodle("star", "kr-d5")}</a>'
-            f'<div class="kr-wrap kr-bottom"><p>© {date.today().year} {e(NAME)}</p>'
+            f'<div class="kr-wrap kr-bottom"><p>© {date.today().year} {e(NAME)} · {e(ROLE)}, Hyderabad, India</p>'
             f'<a href="#" data-kr-top>Back to top ↑</a></div></footer>')
 
 
@@ -230,29 +244,19 @@ def palette_data():
     return dict(items=items, icons={k: icon(k) for k in ICONS})
 
 
-def json_ld():
-    person = {'@context': 'https://schema.org', '@type': 'Person', 'name': NAME, 'alternateName': SHORT,
-              'jobTitle': ROLE, 'email': f'mailto:{C.EMAIL}', 'url': 'https://karthikreddy1999.github.io/',
-              'address': {'@type': 'PostalAddress', 'addressLocality': 'Hyderabad', 'addressCountry': 'IN'},
-              'sameAs': [h for _, h in SOCIAL],
-              'knowsAbout': [s for items in SKILLS.values() for s in items],
-              'alumniOf': [{'@type': 'CollegeOrUniversity', 'name': s} for s in SCHOOLS],
-              'hasCredential': [{'@type': 'EducationalOccupationalCredential', 'name': c} for c in CERTS]}
-    return script_json(person)
-
-
 def version(name):
     """Content hash for cache-busting, so a deploy is visible without a hard refresh."""
     import hashlib
     return hashlib.sha1((UI / name).read_bytes()).hexdigest()[:8]
 
 
-def inject(s, page):
-    """Add the UI to one exported page. page: home | about | projects | project."""
+def inject(s, page, slug=None):
+    """Add SEO metadata and the site UI to one exported page. page: home | about | projects | project."""
+    s = seo.apply_meta(s, page, slug)
     head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css?v={version("kr.css")}">{C.STYLE}'
-            f'<script type="application/ld+json">{json_ld()}</script>')
+            f'<script type="application/ld+json">{seo.json_ld(page, slug)}</script>')
     home = page == 'home'
-    body = ('<div class="kr-progress" aria-hidden="true"></div>' + dock(page)
+    body = ('<div class="kr-progress" aria-hidden="true"></div>' + corner() + dock(page)
             + (activity() if home else '') + (toolbox() if home else '') + footer()
             + f'<script type="application/json" id="kr-data">{script_json(palette_data())}</script>'
             + f'<script src="/{OUT_DIR}matter.min.js" defer></script>'

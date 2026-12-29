@@ -21,6 +21,7 @@ import html, json, re, shutil, tempfile
 from pathlib import Path
 
 import content as C
+import seo
 
 REPO = C.REPO
 OUT = REPO / 'site'
@@ -197,7 +198,8 @@ def build(export):
         dest = OUT / url_path / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(s)
-    print(f'built {len(PAGES)} pages into {OUT.relative_to(REPO)}/')
+    seo.write_static(OUT)
+    print(f'built {len(PAGES)} pages + robots.txt, sitemap.xml, llms.txt, llms-full.txt into {OUT.relative_to(REPO)}/')
 
 
 if __name__ == '__main__':

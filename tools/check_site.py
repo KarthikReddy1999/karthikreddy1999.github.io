@@ -57,6 +57,27 @@ def check(root):
 
     if not (root / 'index.html').is_file():
         errors.append('index.html missing')
+
+    # SEO / AI discovery files: they exist and every local URL in them resolves.
+    for name in ('robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt'):
+        f = root / name
+        if not f.is_file():
+            errors.append(f'{name} missing')
+            continue
+        text = f.read_text()
+        if name == 'sitemap.xml':
+            locs = re.findall(r'<loc>([^<]+)</loc>', text)
+            if len(locs) != 9:
+                errors.append(f'sitemap.xml: expected 9 urls, found {len(locs)}')
+            for loc in locs:
+                resolve(loc, name)
+        elif name == 'robots.txt':
+            for loc in re.findall(r'^Sitemap:\s*(\S+)', text, re.M):
+                resolve(loc, name)
+        else:
+            for ref in re.findall(r'\]\(([^)\s]+)\)', text):
+                resolve(ref, name)
+
     for e in errors:
         print('ERROR', e)
     print(f'checked {len(pages)} pages: {"FAILED" if errors else "ok"}')

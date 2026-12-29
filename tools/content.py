@@ -7,7 +7,7 @@ GitHub Pages. Edit the data below and rebuild:
 
     python3 tools/build_site.py && python3 tools/check_site.py site
 """
-import json, re, struct, math
+import html, json, re, struct, math
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -40,6 +40,22 @@ DESC = ('Karthik Reddy builds web products end to end and the AI pipelines behin
         'Three years across US logistics, enterprise software, research and AI agents for recruiting.')
 IMG = 'assets/images/'
 NAVY, NAVY_LIGHT = 'rgb(30, 58, 138)', 'rgb(79, 109, 222)'
+
+NAME, SHORT = 'Karthik Reddy Ereddy', 'Karthik Reddy'
+ROLE = 'Full-Stack & AI Engineer'
+SKILLS = {
+    'Languages': ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+    'Backend': ['Node.js', 'Express', 'Spring Boot', 'Flask', 'FastAPI', 'REST APIs', 'Microservices'],
+    'AI': ['LangChain', 'Gemini', 'Claude', 'GPT', 'Azure OpenAI', 'Embeddings', 'AI agents'],
+    'Data': ['MongoDB', 'PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'DynamoDB', 'Supabase', 'Redis'],
+    'Cloud': ['AWS', 'Azure', 'Docker', 'Kubernetes', 'OpenShift', 'Jenkins', 'GitLab CI/CD'],
+    'Tools': ['Kafka', 'Kibana', 'Elasticsearch', 'Grafana', 'Splunk', 'Workato', 'Pandas', 'Power BI'],
+    'Frontend': ['React', 'Angular', 'Next.js'],
+}
+# Only used in the JSON-LD (search engines), not shown on the page
+SCHOOLS = ['Illinois Institute of Technology', 'Gitam University']
+CERTS = ['AWS Cloud Practitioner', 'AWS Developer Associate', 'Workato Automation Specialist']
+SOCIAL = [('GitHub', GITHUB), ('LinkedIn', LINKEDIN), ('X', X)]
 
 # ---------------------------------------------------------------- projects
 PROJECTS_DATA = [
@@ -302,6 +318,19 @@ def swaps_common():
     ]
 
 
+# The home page's "What it's like to work with me" slider still carried the template's fake
+# testimonials (David, Michael Chen at Finova, ...). Swap in honest working principles so
+# neither the raw HTML nor the JS bundle names people who don't exist.
+TESTIMONIALS = [
+    ('"I care about the details that make a product feel simple and intuitive, and I ask why before I start building."',
+     'Craft', 'Sweat the details'),
+    ('“I like owning problems across the stack: the database, the API, the interface and the AI pipeline behind it.”',
+     'Ownership', 'End to end'),
+    ('“I communicate clearly across product, engineering and business teams, and I stay close to the people using what we build.”',
+     'Clarity', 'Across teams'),
+]
+
+
 def swaps_home():
     return [
         ('Hey, I am David Harley', 'Hey, I am Karthik Reddy'),
@@ -318,6 +347,12 @@ def swaps_home():
         ('Work i am proud of', 'Work I am proud of'),
         ('How I can help', 'What I build'),
         ('eOAKY7ihhaAKr8DRF1eXWVNxmCE-96993f.png', 'kr/karthik.jpg'),
+        ('"Working with David was effortless. He has a strong ability to take complex product problems, ask the right questions, and turn them into experiences that feel simple and intuitive."', TESTIMONIALS[0][0]),
+        ('“David doesn’t just make things look good - he thinks deeply about why we’re building something in the first place. He consistently challenged assumptions and helped us make better product decisions.”', TESTIMONIALS[1][0]),
+        ('“What stood out was how well David collaborated across product, engineering, and business teams. He could navigate constraints without losing sight of the user experience and always brought clarity to the team.”', TESTIMONIALS[2][0]),
+        ('Michael Chen', TESTIMONIALS[0][1]), ('Senior Product Manager, Finova', TESTIMONIALS[0][2]),
+        ('Sarah Williams', TESTIMONIALS[1][1]), ('Product Lead, Northstar', TESTIMONIALS[1][2]),
+        ('Daniel Park', TESTIMONIALS[2][1]), ('Engineering Manager, Vertex', TESTIMONIALS[2][2]),
     ]
 
 
@@ -491,6 +526,31 @@ def favicon_links(path):
     return [(a.format(p=p), b.format(p=p)) for a, b in FAVICON_LINKS]
 
 
+def ssr_bio(s):
+    """The hero typewriter's server-rendered fallback kept the template bio character by
+    character; put the real aria-label text in its place so non-JS crawlers read Karthik's bio."""
+    pat = re.compile(r'(<blockquote aria-label="([^"]*)"[^>]*>).*?</blockquote>', re.S)
+
+    def repl(m):
+        label = html.escape(html.unescape(m.group(2)), quote=False)
+        return f'{m.group(1)}<span aria-hidden="true">{label}</span></blockquote>'
+    out, n = pat.subn(repl, s)
+    assert n == 3, f'ssr_bio: expected 3 blockquotes, replaced {n}'
+    return out
+
+
+def ssr_testimonials(s):
+    """The hidden Testimonials slider shipped its quote as per-letter spans with opacity 0;
+    keep one plain, honest sentence in the SSR HTML for crawlers without JS."""
+    pat = re.compile(r'(<div class="framer-1pwaikz" data-framer-name="Testimonial 1"[^>]*><p [^>]*>).*?(</p>)', re.S)
+
+    def repl(m):
+        return f'{m.group(1)}{html.escape(TESTIMONIALS[0][0], quote=False)}{m.group(2)}'
+    out, n = pat.subn(repl, s)
+    assert n >= 1, 'ssr_testimonials: no Testimonial 1 block found'
+    return out
+
+
 def github_sprite(s):
     """The HTML ships the footer's YouTube glyph as sprite #3761207643; draw GitHub in it."""
     return re.sub(r'(<svg id="3761207643")[^>]*>.*?</svg>',
@@ -548,13 +608,15 @@ def customize(out):
         s = replace_all(s, html_swaps, path, strict=False)
         s, _ = services(s)
         s = github_sprite(drop_srcsets(roles_html(s)))
+        if path == 'index.html':
+            s = ssr_bio(ssr_testimonials(s))
         s = re.sub(r'<script data-export-runtime-cms>.*?</script>', lambda m: CMS_SHIM, s, flags=re.S)
         # cached query results of the old CMS; drop them so the runtime queries the rebuilt data
         s = re.sub(r'<script type="framer/handover" id="__framer__handoverData">.*?</script>', '', s, flags=re.S)
         if path.startswith('subpages/projects_'):
             for p in PROJECTS_DATA:  # one static entry page per project; content comes from the CMS
                 rel = f'subpages/projects_{p["slug"]}.html'
-                write(out, rel, ui.inject(s.replace('signalflow-ai-workspace', p['slug']), 'project'))
+                write(out, rel, ui.inject(s.replace('signalflow-ai-workspace', p['slug']), 'project', p['slug']))
                 pages.append(rel)
         else:
             write(out, path, ui.inject(s, {'index.html': 'home', 'subpages/about-me.html': 'about'}.get(path, 'projects')))

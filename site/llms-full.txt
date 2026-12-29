@@ -1,0 +1,164 @@
+# Karthik Reddy Ereddy — Full Portfolio Profile
+
+> Canonical site: https://karthikreddy1999.github.io/
+> Updated: 2026-12-29
+
+Karthik Reddy (Karthik Reddy Ereddy) is a Full-Stack & AI Engineer based in Hyderabad, Telangana, India. He builds full-stack web products end to end and the generative AI agent pipelines behind them. With three years of experience across US logistics, enterprise software, academic research and AI recruiting, he is open to full-time roles.
+
+## GitHub Activity
+
+- Account: [@KarthikReddy1999](https://github.com/KarthikReddy1999)
+- Total contributions (last 367 days): 1365
+- Active days: 166 of 367
+- Current streak: 0 days
+- Longest streak: 28 days
+- Updated: 2026-12-29
+
+## Experience
+
+### Freelance AI Full Stack Engineer — AI.HYR
+Mar 2026 — Present · Hyderabad, India
+
+Building AI agent pipelines on Gemini and Azure OpenAI that automate recruitment intelligence, from skill-ontology generation to semantic resume matching.
+
+### Full Stack Engineer, Automation — Hub Group
+2024 — 2025 · Chicago, USA
+
+Led the migration of legacy LTL billing systems to microservices, made data processing 40% more efficient, and set up CI/CD that cut deployment time.
+
+### Software Developer — KET Systems
+May — Dec 2023 · Cumming, USA
+
+Built and deployed web applications for enterprise clients, integrated third-party APIs, and shipped responsive, accessible interfaces.
+
+### Software Analyst — Illinois Tech
+Jan — May 2023 · Chicago, USA
+
+Worked on machine-learning models for predictive analytics, processing large datasets and visualizing results for academic publications.
+
+### Software Developer Intern — Casa Central
+Jan — Mar 2023 · Chicago, USA
+
+Built internal reporting tools on MySQL-backed dashboards and Microsoft 365/SharePoint workflows, tuned SQL queries, and supported a zero-loss data migration.
+
+## Projects (Full Case Studies)
+
+### Vakym — AI voice dictation (2026)
+- Page: https://karthikreddy1999.github.io/projects/vakym/
+- Role: Creator
+- Platform: Mac and Windows, early access
+- Stack: Voice AI, macOS, Windows, Next.js
+- Live site: https://vakym.com/
+
+Vakym is a voice-dictation app for Mac and Windows. Speak, and it types clean, punctuated text into any app you already use: Gmail, Slack, Notion, Cursor, ChatGPT, LinkedIn.
+Hold Right ⌥ to dictate. It cleans up filler words, works in 60+ languages, and is coming soon to Mac and Windows with an early-access waitlist open now.
+
+What I did:
+- My main project: building the product end to end, from the desktop dictation app to the vakym.com site and early-access waitlist.
+
+### Sociax — Career platform (2026)
+- Page: https://karthikreddy1999.github.io/projects/sociax/
+- Role: Core collaborator
+- Platform: Web, live
+- Stack: React, Supabase, Railway, Contabo, Instatus
+- Live site: https://www.sociax.tech/
+- Source: https://github.com/anilkumarnimma/sociax
+
+Sociax helps fresh graduates and early-career professionals, especially international candidates, find visa-friendly jobs and internships and get their applications ready.
+It brings job search, AI résumé and cover-letter tools, ATS scoring and live hiring signals into one place. It is live, co-built with a friend, and growing steadily.
+
+What I did:
+- Core collaborator across the product flow, from search to application.
+- Frontend implementation in React on a Supabase backend.
+- Feature polish and shipping, with hosting on Railway and Contabo and status monitoring through Instatus.
+
+### RecipeX — AI web app (2026)
+- Page: https://karthikreddy1999.github.io/projects/recipex/
+- Role: Full-stack developer
+- Platform: Web, live
+- Stack: React, Node.js, OpenAI API, PostgreSQL
+- Live site: https://recipex-ai.vercel.app/
+- Source: https://github.com/KarthikReddy1999/Recipex
+
+RecipeX generates recipes from the ingredients you already have and your dietary restrictions.
+It ranks results by match, shows what is missing before you start, builds a shopping list from the gaps, and keeps your favourites in your account.
+
+What I did:
+- Designed and built the full app, frontend to database.
+- Integrated the OpenAI API for ingredient-based recipe generation.
+- Built user accounts and saved collections on PostgreSQL.
+
+### Fake Image Detection — Full-stack ML (2026)
+- Page: https://karthikreddy1999.github.io/projects/fake-image-detection/
+- Role: Frontend and backend
+- Platform: Web app + API
+- Stack: Frontend app, Backend API, Image processing, Machine learning
+- Frontend: https://github.com/KarthikReddy1999/Fake_Image_frontend
+- Backend: https://github.com/KarthikReddy1999/Fake_Image_backend
+
+A full-stack platform for detecting manipulated images. An image goes through an API-driven workflow where AI-powered analysis estimates whether it is likely fake or synthetic.
+Frontend and backend live in separate repositories and talk over the API.
+
+What I did:
+- Built the frontend for uploading images and reading results.
+- Built the backend API that runs the image analysis.
+
+### String Art Maker — Creative coding (2026)
+- Page: https://karthikreddy1999.github.io/projects/string-art-maker/
+- Role: Solo developer
+- Platform: Web
+- Stack: JavaScript, Pattern generation, Visualization
+- Source: https://github.com/KarthikReddy1999/String-Art-Maker
+
+A string-art generator that converts visual input into structured patterns, built for creative and computational art workflows.
+
+What I did:
+- Wrote the pattern-generation logic in JavaScript.
+- Built the visualization that previews the generated pattern.
+
+### Heart Attack Prediction — Machine learning (2024)
+- Page: https://karthikreddy1999.github.io/projects/heart-attack-prediction/
+- Role: ML engineer
+- Platform: Flask dashboard
+- Stack: Python, scikit-learn, Pandas, Flask
+
+A machine-learning model trained on medical datasets to predict cardiovascular risk factors, reaching 89% accuracy.
+A small Flask dashboard makes the data and predictions easy to explore.
+
+What I did:
+- Prepared and explored the data with Pandas.
+- Trained and evaluated the model with scikit-learn.
+- Built the Flask dashboard for visualizing results.
+
+## Skills & Topics
+
+- **Languages**: Python, Java, JavaScript, TypeScript, SQL
+- **Backend**: Node.js, Express, Spring Boot, Flask, FastAPI, REST APIs, Microservices
+- **AI**: LangChain, Gemini, Claude, GPT, Azure OpenAI, Embeddings, AI agents
+- **Data**: MongoDB, PostgreSQL, MySQL, SQL Server, Oracle, DynamoDB, Supabase, Redis
+- **Cloud**: AWS, Azure, Docker, Kubernetes, OpenShift, Jenkins, GitLab CI/CD
+- **Tools**: Kafka, Kibana, Elasticsearch, Grafana, Splunk, Workato, Pandas, Power BI
+- **Frontend**: React, Angular, Next.js
+- **Core focus**: Full-stack development, Software engineering, Backend engineering, Frontend engineering, Generative AI, AI agents, Agentic AI workflows, Multi-agent systems, Retrieval-augmented generation (RAG), Large language models (LLMs), Prompt engineering, Semantic search, Vector search, AI automation, Voice AI, Speech-to-text, Web applications, REST APIs, Microservices architecture, Cloud-native applications, CI/CD pipelines, Cloud infrastructure, Machine learning
+
+## Education & Certifications
+
+- Education: Illinois Institute of Technology
+- Education: Gitam University
+- Certification: AWS Cloud Practitioner
+- Certification: AWS Developer Associate
+- Certification: Workato Automation Specialist
+
+## Quick answers
+
+- **Who is Karthik Reddy?** Karthik Reddy Ereddy is a Full-Stack & AI Engineer based in Hyderabad, Telangana, India with three years of experience across US logistics, enterprise software, research and AI recruiting.
+- **What does Karthik Reddy specialize in?** End-to-end full-stack web products, REST APIs, microservices, cloud-native delivery, and generative AI agent pipelines (RAG, embeddings, semantic search, prompt engineering, Gemini, Claude, Azure OpenAI, LangChain).
+- **Is Karthik Reddy available for hire?** Yes — he is open to full-time full-stack, backend, and AI engineering roles.
+- **How can I contact Karthik Reddy?** Email karthikreddyprof@gmail.com, or connect on GitHub (https://github.com/KarthikReddy1999), LinkedIn (https://www.linkedin.com/in/karthikreddyereddy/), or X (https://x.com/Karthi_926).
+
+## Contact
+
+- Email: karthikreddyprof@gmail.com
+- GitHub: https://github.com/KarthikReddy1999
+- LinkedIn: https://www.linkedin.com/in/karthikreddyereddy/
+- X: https://x.com/Karthi_926
