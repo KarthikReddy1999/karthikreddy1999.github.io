@@ -9,9 +9,11 @@ import html, json, shutil
 from datetime import date
 
 import content as C
+import fetch_contributions as FC
 
 UI = C.REPO / 'src' / 'ui'
-OUT_DIR = 'assets/kr/'  # where kr.css, kr.js and matter.min.js are published
+OUT_DIR = 'assets/kr/'  # where kr.css, kr.js, matter.min.js and contributions.min.js are published
+VENDOR = ['vendor/matter.min.js', 'vendor/contributions.min.js']
 FAVICON = C.IMG + 'kr/favicon'
 
 NAME, SHORT = 'Karthik Reddy Ereddy', 'Karthik Reddy'
@@ -100,7 +102,7 @@ def favicon_png(path, size=180):
 
 def write_assets(out):
     (out / OUT_DIR).mkdir(parents=True, exist_ok=True)
-    for f in ['kr.css', 'kr.js', 'vendor/matter.min.js']:
+    for f in ['kr.css', 'kr.js', *VENDOR]:
         shutil.copyfile(UI / f, out / OUT_DIR / f.split('/')[-1])
     (out / (FAVICON + '.svg')).write_text(favicon_svg())
     favicon_png(out / (FAVICON + '.png'))
@@ -128,6 +130,81 @@ def toolbox():
             f'<div class="kr-head"><p class="kr-eyebrow">Toolbox</p><h2>Things I build with. Go on, throw them around.</h2>'
             f'<ul class="kr-legend">{legend}</ul></div>'
             f'<div class="kr-pit" data-kr-physics>{tags}</div></section>')
+
+
+# Porcelain theme colours for the server-rendered flat map (must match THEME in ContributionWorlds.tsx)
+PORCELAIN = {'text': '#1c2b45', 'legend': 'Taller, deeper blue means busier',
+             'tray': '#2b303d', 'pieces': ['#bcb8ab', '#9ec2ed', '#6194e6', '#366bd6', '#1c42b3']}
+
+
+def short_date(iso):
+    d = date.fromisoformat(iso)
+    return f'{d.day} {d.strftime("%b")}'
+
+
+def activity():
+    """Home page only: a year of real GitHub contributions as a 3D board.
+
+    Server-rendered as a flat porcelain heatmap with the real numbers, so recruiters
+    and crawlers without JS still get it; src/ui/vendor/contributions.min.js
+    (built from tools/contrib) mounts the interactive 3D version over [data-kr-cw].
+    The snapshot comes from tools/fetch_contributions.py.
+    """
+    snap = FC.load()
+    days = snap['days']
+    s = FC.summarise(days)
+    n = len(days)
+    active = sum(1 for d in days if d['count'])
+    updated_at = date.fromisoformat(snap['updated'][:10])
+    heading = f'{s["total"]} contributions in {"the last year" if n >= 365 else f"{n} days"}'
+    best = s['best']
+    stats = [
+        ('Current streak', f'{s["current"]} day' + ('' if s['current'] == 1 else 's')),
+        ('Longest streak', f'{s["longest"]} day' + ('' if s['longest'] == 1 else 's')),
+        ('Busiest day', f'{best["count"]} on {short_date(best["date"])}' if best else 'None yet'),
+        ('Active days', f'{active} of {n}'),
+    ]
+    stat_html = ''.join(f'<div class="cw-stat"><dt>{e(t)}</dt><dd>{e(v)}</dd></div>' for t, v in stats)
+    # Flat map: week columns of seven days, Sunday at the top like GitHub's graph.
+    offset = (date.fromisoformat(days[0]['date']).weekday() + 1) % 7  # Python Monday=0 -> JS getUTCDay() Sunday=0
+    weeks = (n + offset + 6) // 7
+    cells = []
+    for week in range(weeks):
+        for wd in range(7):
+            i = week * 7 + wd - offset
+            cells.append(f'<i class="cw-cell cw-l{days[i]["level"]}"></i>' if 0 <= i < n else '<i class="cw-cell cw-e"></i>')
+    swatches = ''.join(f'<i class="cw-swatch" style="background-color:{c}"></i>' for c in PORCELAIN['pieces'])
+    label = (f'Contribution heatmap of the last year: {s["total"]} contributions across {active} active days'
+             + (f', busiest {best["count"]} on {short_date(best["date"])}' if best else '') + '.')
+    card_style = f'color:{PORCELAIN["text"]}'
+    flat_style = f'--cw-tray:{PORCELAIN["tray"]}'
+    data = {'login': snap['login'], 'updated': snap['updated'], 'total': s['total'], 'days': days}
+
+    fallback = (
+        '<div class="cw-app cw-app-static">'
+        f'<div class="cw-card" data-world="porcelain" style="{card_style}">'
+        f'<div class="cw-head"><p class="cw-title">{e(heading)}</p><div class="cw-tools">'
+        f'<p class="cw-readout">GitHub contributions, updated {updated_at.day} {updated_at.strftime("%b %Y")}</p></div></div>'
+        f'<dl class="cw-stats">{stat_html}</dl>'
+        f'<div class="cw-flat-stage"><div class="cw-flat-scroll"><div class="cw-flat" role="img" aria-label="{e(label)}" style="{flat_style}">{"".join(cells)}</div></div>'
+        '<p class="cw-flat-note">The flat map of the year. Turn on JavaScript for the 3D board.</p></div>'
+        f'<div class="cw-foot"><p class="cw-legend-text">{PORCELAIN["legend"]}</p>'
+        f'<p class="cw-legend"><span>Less</span>{swatches}<span>More</span></p></div>'
+        '</div></div>'
+    )
+    return (
+        '<section class="kr-wrap kr-activity" id="activity" aria-labelledby="kr-activity-title">'
+        '<div class="kr-head kr-activity-head">'
+        '<div><p class="kr-eyebrow">GitHub activity</p><h2 id="kr-activity-title">A year of contributions, in a world you can spin.</h2></div>'
+        '<div class="kr-activity-aside"><p>Every contribution from the last year, built into a porcelain board. '
+        'Drag to look around, scroll to zoom, and hover a tile to read its day.</p>'
+        f'<p class="kr-activity-meta"><a href="{C.GITHUB}" target="_blank" rel="noopener">{icon("github")}@{e(snap["login"])}</a>'
+        f'<span>Updated {updated_at.day} {updated_at.strftime("%b %Y")}</span></p></div>'
+        '</div>'
+        f'<div class="kr-cw" data-kr-cw>{fallback}</div>'
+        f'<script type="application/json" id="kr-cw-data">{script_json(data)}</script>'
+        '</section>'
+    )
 
 
 def footer():
@@ -174,11 +251,18 @@ def inject(s, page):
     """Add the UI to one exported page. page: home | about | projects | project."""
     head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css?v={version("kr.css")}">{C.STYLE}'
             f'<script type="application/ld+json">{json_ld()}</script>')
+    home = page == 'home'
     body = ('<div class="kr-progress" aria-hidden="true"></div>' + dock(page)
-            + (toolbox() if page == 'home' else '') + footer()
+            + (activity() if home else '') + (toolbox() if home else '') + footer()
             + f'<script type="application/json" id="kr-data">{script_json(palette_data())}</script>'
-            + f'<script src="/{OUT_DIR}matter.min.js" defer></script><script src="/{OUT_DIR}kr.js?v={version("kr.js")}" defer></script>')
+            + f'<script src="/{OUT_DIR}matter.min.js" defer></script>'
+            + (f'<script src="/{OUT_DIR}contributions.min.js?v={version("vendor/contributions.min.js")}" defer></script>' if home else '')
+            + f'<script src="/{OUT_DIR}kr.js?v={version("kr.js")}" defer></script>')
     s = C.replace_all(s, [('</head>', head + '</head>')], page)
+    if home:
+        # .kr-home lets kr.css reorder the Framer sections so #activity sits between the hero and Projects
+        assert s.count('<body>') == 1, page
+        s = s.replace('<body>', '<body class="kr-home">')
     marker = '<!-- Start of bodyEnd -->'
     assert s.count(marker) == 1, page
     return s.replace(marker, body + marker)

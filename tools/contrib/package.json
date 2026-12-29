@@ -1,0 +1,16 @@
+{
+  "name": "kr-contribution-worlds",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Builds the Contribution Worlds 3D bundle used on the home page (output: src/ui/vendor/contributions.min.js).",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.27.2",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}

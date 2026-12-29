@@ -1,10 +1,15 @@
 name: Deploy to GitHub Pages
 
-# site/ is the finished static site (built locally with tools/build_site.py).
-# CI only verifies every local link resolves, then publishes it as-is.
+# Builds site/ from src/ and publishes it. The build runs here rather than on
+# developer machines only so the nightly job can refresh the GitHub contribution
+# snapshot (tools/fetch_contributions.py -> src/data/contributions.json)
+# that the home page's Contribution Worlds board is drawn from. If the fetch
+# fails, the committed snapshot is used.
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 5 * * *'  # refresh the contribution board every night
   workflow_dispatch:
 
 permissions:
@@ -24,6 +29,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install Python dependencies
+        run: pip install --quiet pillow
+      - name: Refresh GitHub contribution snapshot
+        run: python3 tools/fetch_contributions.py --soft
+      - name: Build site
+        run: python3 tools/build_site.py
       - name: Check links and assets
         run: python3 tools/check_site.py site
       - uses: actions/configure-pages@v5

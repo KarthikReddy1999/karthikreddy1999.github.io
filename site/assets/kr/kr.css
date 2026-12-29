@@ -27,6 +27,26 @@ body {
 }
 .framer-ruT5y.framer-1t0l5y4, .framer-UCx3k.framer-72rtr7, .framer-bnv1pm-container > div { background: transparent !important; }
 .framer-bnv1pm-container svg { display: none; }
+
+/* ------------------------------------------- home order (activity section) */
+/* #activity has to sit between the hero/About CTA and "Featured projects_", but
+   Framer's #main is a React root: markup injected inside it is wiped when React
+   hydrates. So #activity stays a sibling of #main and, on the home page only,
+   the Framer wrappers become display:contents flex items of body, ordered
+   Hero + About (1) -> #activity (2) -> everything else Framer (3) -> toolbox (4) -> footer (5). */
+body.kr-home { display: flex; flex-direction: column; }
+body.kr-home #main,
+body.kr-home .framer-ruT5y,
+body.kr-home .framer-UCx3k,
+body.kr-home main[data-framer-name="Main"] { display: contents; }
+body.kr-home > * { order: 3; }
+body.kr-home main[data-framer-name="Main"] > *,
+body.kr-home .framer-ruT5y > * { order: 3; }
+body.kr-home main[data-framer-name="Main"] > section[data-framer-name="Hero"],
+body.kr-home main[data-framer-name="Main"] > section[data-framer-name="About me"] { order: 1; }
+body.kr-home > .kr-activity { order: 2; }
+body.kr-home > .kr-toolbox { order: 4; }
+body.kr-home > .kr-footer { order: 5; }
 .kr-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
 .kr-i { width: 20px; height: 20px; flex: none; }
 .kr-doodle { position: absolute; width: 1em; height: 1em; }
@@ -85,6 +105,61 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 .kr-pit.kr-live-physics { display: block; padding: 0; cursor: grab; }
 .kr-pit.kr-live-physics .kr-tag { position: absolute; left: 0; top: 0; will-change: transform; }
 
+/* ------------------------------------------- contribution worlds (home only) */
+.kr-activity { padding: 104px 0 24px; font-family: var(--kr-font); color: var(--kr-ink); }
+.kr-activity-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 48px; }
+.kr-activity-head > div:first-child { flex: 1 1 440px; }
+.kr-activity-aside { flex: 1 1 300px; max-width: 430px; padding-bottom: 6px; }
+.kr-activity-aside p { margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: rgba(14, 16, 20, .72); }
+.kr-activity-aside .kr-activity-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; font-size: 13px; color: rgba(14, 16, 20, .58); }
+.kr-activity-meta a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px 6px 10px; border-radius: 999px; border: 1.5px solid var(--kr-ink);
+  color: var(--kr-ink) !important; text-decoration: none !important; font-size: 13px; transition: background .2s, color .2s, border-color .2s; }
+.kr-activity-meta a:hover, .kr-activity-meta a:focus-visible { background: var(--kr-navy); border-color: var(--kr-navy); color: #fff !important; outline: none; }
+.kr-activity-meta .kr-i { width: 15px; height: 15px; }
+
+.kr-cw { color: var(--kr-ink); }
+.cw-app { display: flex; flex-direction: column; }
+
+/* No background on purpose: the card is a window onto the site's cream + grid background. */
+.cw-card { position: relative; box-sizing: border-box; width: 100%; max-width: 960px; margin: 0 auto; overflow: hidden; border-radius: 24px;
+  border: 1.5px solid var(--kr-ink); font-family: var(--kr-font); font-variant-numeric: tabular-nums; box-shadow: 0 24px 60px -42px rgba(14, 16, 20, .5); }
+.cw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding: 16px 22px 0; }
+.cw-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.cw-tools { display: flex; align-items: center; gap: 12px; }
+.cw-readout { margin: 0; font-size: 13px; opacity: .82; }
+.cw-reset { appearance: none; background: transparent; color: inherit; border: 1px solid; border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 8px; padding: 5px 10px; font: 13px/1.2 var(--kr-font); cursor: pointer; transition: background .2s; }
+.cw-reset:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+.cw-reset:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.cw-stats { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 12px 22px 0; }
+.cw-stat dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
+.cw-stat dd { margin: 2px 0 0; font-size: 15px; font-weight: 600; }
+.cw-stage { position: relative; outline: none; }
+.cw-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 18px; }
+.cw-canvas { display: block; width: 100%; aspect-ratio: 8 / 3; max-height: 70vh; cursor: grab; touch-action: none; }
+.cw-canvas:active { cursor: grabbing; }
+.cw-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 0 22px 14px; font-size: 13px; }
+.cw-legend-text { margin: 0; opacity: .82; }
+.cw-legend { display: flex; align-items: center; gap: 5px; margin: 0; }
+.cw-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(14, 16, 20, .18); }
+
+/* flat fallback (no JS / while the 3D bundle loads / no WebGL): same height as the 3D stage */
+.cw-flat-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box;
+  aspect-ratio: 8 / 3; max-height: 70vh; padding: 18px 22px; }
+.cw-flat-scroll { display: flex; width: 100%; overflow-x: auto; padding: 2px 0; scrollbar-width: thin; }
+.cw-flat { --cw-tray: #2b303d; --cw-l0: #bcb8ab; --cw-l1: #9ec2ed; --cw-l2: #6194e6; --cw-l3: #366bd6; --cw-l4: #1c42b3;
+  flex: 0 0 auto; width: min(100%, 880px); margin: 0 auto; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr);
+  grid-auto-columns: 1fr; gap: 4px; box-sizing: border-box; padding: 14px; border-radius: 18px; background: var(--cw-tray);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .24); }
+.cw-flat .cw-cell { display: block; aspect-ratio: 1; border-radius: 3px; }
+.cw-flat .cw-e { background: transparent; }
+.cw-flat .cw-l0 { background: var(--cw-l0); }
+.cw-flat .cw-l1 { background: var(--cw-l1); }
+.cw-flat .cw-l2 { background: var(--cw-l2); }
+.cw-flat .cw-l3 { background: var(--cw-l3); }
+.cw-flat .cw-l4 { background: var(--cw-l4); }
+.cw-flat-note { margin: 0; font-size: 13px; text-align: center; opacity: .76; }
+
 /* ------------------------------------------------------------------ footer */
 .kr-footer { position: relative; overflow: hidden; background: var(--kr-ink); color: #fff; font-family: var(--kr-font); padding-top: 88px; margin-top: 80px; }
 .kr-footer a { color: inherit; text-decoration: none; }
@@ -142,6 +217,16 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 
   .kr-pit { height: 360px; }
   .kr-bottom { padding-bottom: 84px; }
+
+  .kr-activity { padding: 72px 0 16px; }
+  .cw-card { border-radius: 22px; }
+  .cw-head { padding: 14px 16px 0; }
+  .cw-stats { padding: 10px 16px 0; gap: 10px 24px; }
+  .cw-foot { padding: 0 16px 12px; }
+  .cw-canvas, .cw-flat-stage { aspect-ratio: 2 / 1; max-height: none; }
+  .cw-flat-stage { padding: 12px 16px; }
+  .cw-flat { width: 560px; margin: 0; padding: 8px; gap: 2px; border-radius: 12px; }
+  .cw-flat .cw-cell { border-radius: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
