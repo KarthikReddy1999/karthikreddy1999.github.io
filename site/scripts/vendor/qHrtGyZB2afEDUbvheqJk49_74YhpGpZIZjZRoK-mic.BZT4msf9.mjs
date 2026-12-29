@@ -2645,7 +2645,7 @@ e(() => {
                                                   monospace: !1,
                                                   prefix: ``,
                                                   start: 0,
-                                                  suffix: `+`,
+                                                  suffix: ``,
                                                   tag: `p`,
                                                   transition: {
                                                     bounce: 0,

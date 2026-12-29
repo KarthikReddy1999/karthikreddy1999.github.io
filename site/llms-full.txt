@@ -144,7 +144,7 @@ What I did:
 ## Education & Certifications
 
 - Education: Illinois Institute of Technology
-- Education: Gitam University
+- Education: GITAM University
 - Certification: AWS Cloud Practitioner
 - Certification: AWS Developer Associate
 - Certification: Workato Automation Specialist

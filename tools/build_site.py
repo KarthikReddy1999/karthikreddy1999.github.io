@@ -26,7 +26,7 @@ import seo
 REPO = C.REPO
 OUT = REPO / 'site'
 
-SITE_URL = 'https://karthikreddy1999.github.io'
+SITE_URL = seo.SITE
 PAGES = {'index.html': '', 'subpages/about-me.html': 'about-me', 'subpages/projects.html': 'projects'}
 PAGES.update({f'subpages/projects_{p["slug"]}.html': f'projects/{p["slug"]}' for p in C.PROJECTS_DATA})
 TEMPLATE_SLUGS = ['signalflow-ai-workspace', 'wayfinder-logistics-command', 'pulse-clinical-intelligence',

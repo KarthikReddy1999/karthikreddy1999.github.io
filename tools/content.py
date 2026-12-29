@@ -53,7 +53,7 @@ SKILLS = {
     'Frontend': ['React', 'Angular', 'Next.js'],
 }
 # Only used in the JSON-LD (search engines), not shown on the page
-SCHOOLS = ['Illinois Institute of Technology', 'Gitam University']
+SCHOOLS = ['Illinois Institute of Technology', 'GITAM University']
 CERTS = ['AWS Cloud Practitioner', 'AWS Developer Associate', 'Workato Automation Specialist']
 SOCIAL = [('GitHub', GITHUB), ('LinkedIn', LINKEDIN), ('X', X)]
 
@@ -333,11 +333,11 @@ TESTIMONIALS = [
 
 def swaps_home():
     return [
-        ('Hey, I am David Harley', 'Hey, I am Karthik Reddy'),
-        ('Hey, I am David backon', 'Hey, I am Karthik Reddy'),
+        ('Hey, I am David Harley', 'Hey, I’m Karthik Reddy'),
+        ('Hey, I am David backon', 'Hey, I’m Karthik Reddy'),
         ('Currently at Spendwise Ltd', 'Currently at AI.HYR'),
         ('I deeply care about polish, craft and interface that make people feel something',
-         'I build web products end to end and the AI pipelines behind them.'),
+         'I turn bold ideas into shipped products — full-stack up front, AI agents under the hood.'),
         ('Available for work', 'Open to full-time roles'),
         ('Product designer', 'Full-Stack & AI Engineer'),
         ('I’m a product designer and Framer creator with a strong focus on building intuitive, scalable, and user-centered digital experiences.',
@@ -578,6 +578,9 @@ def customize(out):
     about = orig(ABOUT)
     about = roles_module(replace_all(about, [p for p in swaps_about() if not p[0].endswith(' logo')], 'about'))
     about = about.replace('end: 7,', 'end: 5,')
+    # Experience is strictly 3 years (not 3+)
+    about, n_exp = re.subn(r'(id:\s*`Tq1HUKKoL`,.*?suffix:\s*)`\+`', r'\1``', about, count=1, flags=re.S)
+    assert n_exp == 1, f'about: expected 1 Tq1HUKKoL suffix swap, got {n_exp}'
     write(out, ABOUT, drop_srcsets(about))
 
     main_js = replace_all(orig(MAIN), common[:5] + common[8:], 'main')

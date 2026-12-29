@@ -60,6 +60,8 @@ def project(slug):
 
 def _project_meta(p):
     title = f'{p["title"]} Case Study — {p["kind"]} | {C.SHORT}'
+    if len(title) > 64:
+        title = f'{p["title"]} — {p["kind"]} | {C.SHORT}'
     desc = f'{p["tagline"]} Built by {C.SHORT} with {", ".join(p["stack"][:3])}.'
     # Only raster screenshots make good social cards; SVG art falls back to the site share card.
     raster = p['image'].lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
@@ -81,8 +83,8 @@ def page_meta(page, slug=None):
         return dict(
             path='', type='website',
             title=f'{C.SHORT} | Full-Stack & AI Engineer in Hyderabad',
-            description='Full-stack and AI engineer in Hyderabad, India. I build web products end to end and '
-                        'generative AI agent pipelines with Python, React, Next.js, LangChain and Azure OpenAI.',
+            description='Full-stack & AI engineer in Hyderabad, India building web products and generative AI '
+                        'agent pipelines with Python, React, Next.js, LangChain & Azure OpenAI.',
             image=OG_IMAGE, image_size=OG_IMAGE_SIZE, image_alt=OG_IMAGE_ALT,
             keywords='Karthik Reddy, Karthik Reddy Ereddy, Karthik Ereddy, KarthikReddy1999, full-stack engineer, '
                      'AI engineer, generative AI engineer, GenAI engineer, LLM engineer, software engineer, '
@@ -95,8 +97,8 @@ def page_meta(page, slug=None):
         return dict(
             path='about-me', type='website',
             title=f'About {C.SHORT} | Full-Stack & AI Engineer in Hyderabad',
-            description='About Karthik Reddy: three years across US logistics, enterprise software, research and AI '
-                        'recruiting. Illinois Tech and GITAM alumnus based in Hyderabad, India.',
+            description='About Karthik Reddy: 3 years across US logistics, enterprise software, research and AI '
+                        'recruiting. Illinois Tech & GITAM alumnus in Hyderabad, India.',
             image=OG_IMAGE, image_size=OG_IMAGE_SIZE, image_alt=OG_IMAGE_ALT,
             keywords='Karthik Reddy, Karthik Reddy Ereddy, about Karthik Reddy, full-stack engineer, AI engineer, '
                      'software engineer, Hyderabad, Telangana, India, Chicago, Illinois Institute of Technology, '
@@ -360,8 +362,8 @@ def llms_txt():
           f'- Location: {GEO_PLACE} (previous work and study in Chicago, USA)',
           '- Experience: three years across US logistics, enterprise software, research and AI recruiting',
           '- Companies: AI.HYR, Hub Group, KET Systems, Illinois Tech, Casa Central',
-          '- Education: Illinois Institute of Technology; Gitam University',
-          '- Certifications: AWS Certified Cloud Practitioner, AWS Certified Developer Associate, Workato Automation Specialist',
+          f'- Education: {"; ".join(C.SCHOOLS)}',
+          f'- Certifications: {", ".join(C.CERTS)}',
           '- Availability: open to full-time roles',
           f'- Email: {C.EMAIL}', '',
           '## Pages', '']

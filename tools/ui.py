@@ -5,7 +5,7 @@ Everything is server-rendered from content.py's data (crawlers and recruiters
 without JS see it too); src/ui/kr.js only adds behaviour and kr.css the looks.
 It sits after #main, outside the Framer React root, so hydration never touches it.
 """
-import html, json, shutil
+import html, shutil
 from datetime import date
 
 import content as C
@@ -44,18 +44,41 @@ def icon(name):
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>')
 
 
-# Hand-drawn style doodles used by the footer
+# Hand-drawn style doodles used by the footer and About page margins
 DOODLES = {
     'star': '<path d="M12 2c.6 4.6 2.4 7 8 8-5.6 1-7.4 3.4-8 10-.6-6.6-2.4-9-8-10 5.6-1 7.4-3.4 8-8z"/>',
     'squiggle': '<path d="M2 14c3-6 5 6 8 0s5 6 8 0 4 2 4 2"/>',
     'arrow': '<path d="M4 18C8 8 14 5 20 6"/><path d="m15 3 5 3-3 5"/>',
     'spark': '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+    'code': '<path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/>',
+    'coffee': '<path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9z"/><path d="M16 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M7 5c0-1.5 1-1.5 1-3M11 5c0-1.5 1-1.5 1-3"/>',
+    'laptop': '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/><path d="M8 9h4M8 12h7"/>',
+    'plane': '<path d="M21 3 10 14"/><path d="M21 3 14.5 21 10 14 3 9.5 21 3z"/>',
+    'nodes': '<circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/>',
+    'term': '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3.5 3L7 15"/><path d="M12.5 15h4.5"/>',
+    'bulb': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1.3 1.7 1.5 2.5h5c.2-.8.7-1.8 1.5-2.5A6 6 0 0 0 12 3z"/>',
 }
 
 
 def doodle(name, cls):
     return (f'<svg class="kr-doodle {cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
             f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{DOODLES[name]}</svg>')
+
+
+def about_doodles():
+    """Hand-drawn coding/working margin doodles for the About Me page (outside #main)."""
+    items = [
+        ('code', 'kr-ad kr-ad-code'),
+        ('coffee', 'kr-ad kr-ad-coffee'),
+        ('star', 'kr-ad kr-ad-star1'),
+        ('laptop', 'kr-ad kr-ad-laptop'),
+        ('plane', 'kr-ad kr-ad-plane'),
+        ('nodes', 'kr-ad kr-ad-nodes'),
+        ('term', 'kr-ad kr-ad-term'),
+        ('bulb', 'kr-ad kr-ad-bulb'),
+        ('squiggle', 'kr-ad kr-ad-squiggle'),
+    ]
+    return '<div class="kr-about-doodles" aria-hidden="true">' + ''.join(doodle(n, c) for n, c in items) + '</div>'
 
 
 # ------------------------------------------------------------------ favicon
@@ -98,7 +121,7 @@ def write_assets(out):
 # ------------------------------------------------------------------ markup
 def nav_link(page):
     return ''.join(
-        f'<a class="kr-dock-link" href="{href}" data-key="{key}"{" aria-current=page" if key == page else ""}'
+        f'<a class="kr-dock-link" href="{href}" data-key="{key}"{" aria-current=\"page\"" if key == page else ""}'
         f'>{icon(key)}<span class="kr-tip">{label}</span></a>'
         for label, href, key in NAV)
 
@@ -119,21 +142,15 @@ def dock(page):
 
 
 def corner():
-    """Fixed top-left and top-right social pills on every page (GitHub, LinkedIn, X, copy email)."""
-    left = f'<nav class="kr-corner kr-corner-left" aria-label="Social links">{social_items("kr-corner-link")}</nav>'
-    right = f'<nav class="kr-corner kr-corner-right" aria-label="Social links (top right)">{social_items("kr-corner-link")}</nav>'
-    return left + right
-
-
-def script_json(data):
-    return json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    """Fixed top-right social pill on every page (GitHub, LinkedIn, X, copy email)."""
+    return f'<nav class="kr-corner" aria-label="Social links">{social_items("kr-corner-link")}</nav>'
 
 
 TOOLBOX_LEDE = (
-    'I build full-stack products and microservices with Python, TypeScript, React, Next.js, Node.js, Java, Spring Boot, '
-    'FastAPI and REST APIs, and generative AI agent pipelines with LangChain, RAG, embeddings, semantic search, '
-    'Azure OpenAI, Gemini and Claude. Data lives in PostgreSQL, MongoDB, Redis, Kafka and DynamoDB; everything ships '
-    'on AWS and Azure with Docker, Kubernetes and CI/CD.')
+    'From pixel to pipeline — I wire up full-stack apps and microservices with Python, TypeScript, React, Next.js, '
+    'Node.js, Java, Spring Boot, FastAPI and REST APIs, then give them a brain using generative AI agents, LangChain, '
+    'RAG, embeddings, semantic search, Azure OpenAI, Gemini and Claude. Data flows through PostgreSQL, MongoDB, Redis, '
+    'Kafka and DynamoDB, and ships cleanly on AWS and Azure with Docker, Kubernetes and CI/CD.')
 
 
 def toolbox():
@@ -216,7 +233,7 @@ def activity():
         f'<span>Updated {updated_at.day} {updated_at.strftime("%b %Y")}</span></p></div>'
         '</div>'
         f'<div class="kr-cw" data-kr-cw>{fallback}</div>'
-        f'<script type="application/json" id="kr-cw-data">{script_json(data)}</script>'
+        f'<script type="application/json" id="kr-cw-data">{seo.script_json(data)}</script>'
         '</section>'
     )
 
@@ -256,9 +273,11 @@ def inject(s, page, slug=None):
     head = (f'<link rel="stylesheet" href="/{OUT_DIR}kr.css?v={version("kr.css")}">{C.STYLE}'
             f'<script type="application/ld+json">{seo.json_ld(page, slug)}</script>')
     home = page == 'home'
+    about = page == 'about'
     body = ('<div class="kr-progress" aria-hidden="true"></div>' + corner() + dock(page)
+            + (about_doodles() if about else '')
             + (activity() if home else '') + (toolbox() if home else '') + footer()
-            + f'<script type="application/json" id="kr-data">{script_json(palette_data())}</script>'
+            + f'<script type="application/json" id="kr-data">{seo.script_json(palette_data())}</script>'
             + f'<script src="/{OUT_DIR}matter.min.js" defer></script>'
             + (f'<script src="/{OUT_DIR}contributions.min.js?v={version("vendor/contributions.min.js")}" defer></script>' if home else '')
             + f'<script src="/{OUT_DIR}kr.js?v={version("kr.js")}" defer></script>')
@@ -267,6 +286,9 @@ def inject(s, page, slug=None):
         # .kr-home lets kr.css reorder the Framer sections so #activity sits between the hero and Projects
         assert s.count('<body>') == 1, page
         s = s.replace('<body>', '<body class="kr-home">')
+    elif about:
+        assert s.count('<body>') == 1, page
+        s = s.replace('<body>', '<body class="kr-about">')
     marker = '<!-- Start of bodyEnd -->'
     assert s.count(marker) == 1, page
     return s.replace(marker, body + marker)

@@ -15,14 +15,14 @@
   --kr-mono: var(--kr-font);
   --kr-ease: cubic-bezier(.2, .8, .2, 1);
 }
-/* one background everywhere: the hero's cream + grid lines, carried down the whole page */
+/* one background everywhere: clean 80px cream graph grid matching the home page */
 body {
   --token-ff14f010-34c5-4ada-b047-4cbbbdde5f72: #fff9f2;
   background-color: #fff9f2 !important;
   background-image:
-    linear-gradient(rgba(0, 0, 0, .07) .65px, transparent .65px), linear-gradient(90deg, rgba(0, 0, 0, .07) .65px, transparent .65px),
-    linear-gradient(rgba(0, 0, 0, .05) .5px, transparent .5px), linear-gradient(90deg, rgba(0, 0, 0, .05) .5px, transparent .5px) !important;
-  background-size: 80px 80px, 80px 80px, 5px 5px, 5px 5px !important;
+    linear-gradient(rgba(0, 0, 0, .07) .65px, transparent .65px),
+    linear-gradient(90deg, rgba(0, 0, 0, .07) .65px, transparent .65px) !important;
+  background-size: 80px 80px !important;
   background-attachment: fixed !important;
 }
 .framer-ruT5y.framer-1t0l5y4, .framer-UCx3k.framer-72rtr7, .framer-bnv1pm-container > div { background: transparent !important; }
@@ -77,25 +77,21 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 .kr-tip kbd { margin-left: 6px; }
 .kr-dock-link:hover .kr-tip, .kr-dock-link:focus-visible .kr-tip { opacity: 1; transform: translate(0, -50%); }
 
-/* -------------------------------------------- top-left & top-right social pills (all pages) */
-.kr-corner { position: fixed; top: 18px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 6px;
+/* -------------------------------------------- top-right social pill (all pages) */
+.kr-corner { position: fixed; top: 18px; right: 20px; z-index: 50; display: flex; align-items: center; gap: 2px; padding: 6px;
   border-radius: 999px;
   background: linear-gradient(160deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .06));
   border: 1px solid rgba(255, 255, 255, .45);
   backdrop-filter: blur(22px) saturate(1.8); -webkit-backdrop-filter: blur(22px) saturate(1.8);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(30, 58, 138, .08), 0 12px 32px -10px rgba(30, 58, 138, .3);
   transition: opacity .3s ease; }
-.kr-corner-left { left: 20px; }
-.kr-corner-right { right: 20px; }
 .kr-corner-link { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--kr-ink);
   background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; transition: background .25s, color .25s, transform .25s var(--kr-ease); }
 .kr-corner-link:hover, .kr-corner-link:focus-visible { background: rgba(30, 58, 138, .08); color: var(--kr-navy); transform: scale(1.1); outline: none; }
 .kr-corner .kr-tip { left: 50%; right: auto; top: calc(100% + 12px); transform: translate(-50%, -6px); }
-.kr-corner-left .kr-corner-link:first-child .kr-tip { left: 0; transform: translate(0, -6px); }
-.kr-corner-right .kr-corner-link:last-child .kr-tip { left: auto; right: 0; transform: translate(0, -6px); }
+.kr-corner .kr-corner-link:last-child .kr-tip { left: auto; right: 0; transform: translate(0, -6px); }
 .kr-corner-link:hover .kr-tip, .kr-corner-link:focus-visible .kr-tip { opacity: 1; transform: translate(-50%, 0); }
-.kr-corner-left .kr-corner-link:first-child:hover .kr-tip, .kr-corner-left .kr-corner-link:first-child:focus-visible .kr-tip,
-.kr-corner-right .kr-corner-link:last-child:hover .kr-tip, .kr-corner-right .kr-corner-link:last-child:focus-visible .kr-tip { transform: translate(0, 0); }
+.kr-corner .kr-corner-link:last-child:hover .kr-tip, .kr-corner .kr-corner-link:last-child:focus-visible .kr-tip { transform: translate(0, 0); }
 .kr-at-footer .kr-corner { opacity: 0; pointer-events: none; }
 
 /* ------------------------------------------------------------------ tags */
@@ -243,9 +239,7 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
   .kr-dock-sep { width: 1px; height: 18px; }
   .kr-tip { display: none; }
   .kr-dock-link[aria-current]::before { display: none; }
-  .kr-corner { top: 10px; padding: 5px; gap: 0; }
-  .kr-corner-left { left: 10px; }
-  .kr-corner-right { display: none; }
+  .kr-corner { top: 10px; right: 10px; padding: 5px; gap: 0; }
   .kr-corner-link { width: 34px; height: 34px; }
   .kr-corner .kr-i { width: 18px; height: 18px; }
 
@@ -268,6 +262,28 @@ kbd { font: 11px var(--kr-mono); padding: 1px 5px; border-radius: 5px; border: 1
 
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+/* Hero card polish: sharper contrast on bio copy + subtle crisp frame accent on portrait */
+.framer-gs0zla p, .framer-1u2vpz4 p { color: rgba(14, 16, 20, .82) !important; letter-spacing: -.01em; }
+.framer-1wxqg61, .framer-t7gfpy { letter-spacing: -.035em; }
+img[src$="/kr/karthik.jpg"] { transition: transform .5s var(--kr-ease), filter .4s ease; }
+img[src$="/kr/karthik.jpg"]:hover { transform: scale(1.03); filter: contrast(1.06); }
+
+/* ------------------------------------------- about page margin doodles */
+body.kr-about { position: relative; }
+body.kr-about #main, body.kr-about .kr-footer { position: relative; z-index: 1; }
+.kr-about-doodles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.kr-ad { position: absolute; opacity: .72; animation: kr-float 7s ease-in-out infinite; }
+.kr-ad-code { left: 3.5%; top: 18%; width: 64px; height: 64px; color: var(--kr-navy); transform: rotate(-10deg); }
+.kr-ad-coffee { right: 4.5%; top: 24%; width: 62px; height: 62px; color: var(--kr-ink); animation-delay: -1.2s; }
+.kr-ad-star1 { left: 7%; top: 34%; width: 34px; height: 34px; color: var(--kr-amber); fill: var(--kr-amber); animation-delay: -2.4s; }
+.kr-ad-laptop { left: 3%; top: 47%; width: 78px; height: 78px; color: var(--kr-navy-2); transform: rotate(6deg); animation-delay: -3.1s; }
+.kr-ad-plane { right: 5%; top: 43%; width: 60px; height: 60px; color: var(--kr-navy); transform: rotate(-12deg); animation-delay: -1.8s; }
+.kr-ad-nodes { right: 3.5%; top: 61%; width: 68px; height: 68px; color: var(--kr-purple); animation-delay: -4s; }
+.kr-ad-term { left: 4%; top: 68%; width: 62px; height: 62px; color: var(--kr-ink); transform: rotate(-7deg); animation-delay: -2.7s; }
+.kr-ad-bulb { right: 5.5%; top: 77%; width: 58px; height: 58px; color: var(--kr-amber); animation-delay: -3.6s; }
+.kr-ad-squiggle { left: 6%; top: 82%; width: 56px; height: 56px; color: #e5484d; animation-delay: -0.8s; }
+@media (max-width: 1099px) { .kr-about-doodles { display: none; } }
 
 /* Project screenshots are 16:10 but the featured card frame is portrait: anchor to the left so the headline stays in view */
 img[src$="/kr/vakym.jpg"], img[src$="/kr/sociax.jpg"], img[src$="/kr/recipex.jpg"] { object-position: 0% 50% !important; }

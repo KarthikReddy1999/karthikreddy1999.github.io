@@ -11,8 +11,8 @@ Karthik Reddy (Karthik Reddy Ereddy) works with Python, TypeScript, Java, JavaSc
 - Location: Hyderabad, Telangana, India (previous work and study in Chicago, USA)
 - Experience: three years across US logistics, enterprise software, research and AI recruiting
 - Companies: AI.HYR, Hub Group, KET Systems, Illinois Tech, Casa Central
-- Education: Illinois Institute of Technology; Gitam University
-- Certifications: AWS Certified Cloud Practitioner, AWS Certified Developer Associate, Workato Automation Specialist
+- Education: Illinois Institute of Technology; GITAM University
+- Certifications: AWS Cloud Practitioner, AWS Developer Associate, Workato Automation Specialist
 - Availability: open to full-time roles
 - Email: karthikreddyprof@gmail.com
 
