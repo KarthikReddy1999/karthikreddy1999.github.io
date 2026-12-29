@@ -514,10 +514,11 @@ COLOR_SWAPS = [('rgb(23, 207, 105)', NAVY), ('rgb(97, 250, 166)', NAVY_LIGHT),
 # {p} is the page's relative prefix ('' on index.html, '../' on subpages)
 FAVICON_LINKS = [
     ('<link href="{p}assets/images/zPBd8taz0yjCco6HxR9xx4zqRlk.png" rel="icon" media="(prefers-color-scheme: light)">',
-     '<link href="{p}assets/images/kr/favicon.svg" rel="icon" type="image/svg+xml">'),
+     '<link href="{p}assets/images/kr/favicon.svg?v=avatar" rel="icon" type="image/svg+xml">'
+     '<link href="{p}assets/images/kr/favicon-32.png?v=avatar" rel="icon" type="image/png" sizes="32x32">'),
     ('<link href="{p}assets/images/gaaKw2P3wbGxd2mJlO3Clw7eISE.png" rel="icon" media="(prefers-color-scheme: dark)">', ''),
     ('<link rel="apple-touch-icon" href="{p}assets/images/m8m5CbCEANhRCz6Do7AApu6gPo.png">',
-     '<link rel="apple-touch-icon" href="{p}assets/images/kr/favicon.png">'),
+     '<link rel="apple-touch-icon" href="{p}assets/images/kr/favicon.png?v=avatar">'),
 ]
 
 

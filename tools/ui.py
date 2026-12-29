@@ -83,32 +83,29 @@ def about_doodles():
 
 
 # ------------------------------------------------------------------ favicon
+AVATAR_SRC = C.REPO / 'src' / 'kr' / 'avatar-favicon.png'
+
+
 def favicon_svg():
-    """A doodled 'K' with a little star, in the site's navy, on cream."""
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            '<rect x="3" y="3" width="58" height="58" rx="18" fill="#fff9f2" stroke="#1e3a8a" stroke-width="4"/>'
-            '<path d="M22 15c.6 11 .2 23-.6 34M44 16c-7 7-13 12-21 17 8 3 15 9 21 16" fill="none" stroke="#1e3a8a" '
-            'stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
-            '<path d="M50 6c.5 3.5 1.8 5 6 6-4.2 1-5.5 2.5-6 6-.5-3.5-1.8-5-6-6 4.2-1 5.5-2.5 6-6z" fill="#f4ac28"/></svg>')
+    """Wrap the crisp circular avatar PNG as an SVG favicon so SVG and PNG match identically."""
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    buf = BytesIO()
+    Image.open(AVATAR_SRC).resize((128, 128), Image.Resampling.LANCZOS).save(buf, format='PNG', optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode('ascii')
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'
+        '<image width="128" height="128" href="data:image/png;base64,' + b64 + '"/>'
+        '</svg>'
+    )
 
 
 def favicon_png(path, size=180):
-    """Apple touch icon: same drawing as favicon_svg, rasterised with Pillow."""
-    from PIL import Image, ImageDraw
-    k = size / 64
-    im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    navy = (30, 58, 138, 255)
-    d.rounded_rectangle([3 * k, 3 * k, 61 * k, 61 * k], radius=18 * k, fill=(255, 249, 242, 255), outline=navy, width=round(4 * k))
-    w = round(6 * k)
-    for line in ([(22, 15), (22.4, 32), (21.4, 49)], [(44, 16), (34, 25), (23, 33)], [(23, 33), (34, 39), (44, 49)]):
-        pts = [(x * k, y * k) for x, y in line]
-        d.line(pts, fill=navy, width=w, joint='curve')
-        for x, y in (pts[0], pts[-1]):
-            d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=navy)
-    d.polygon([(p[0] * k, p[1] * k) for p in [(50, 6), (51.6, 10.4), (56, 12), (51.6, 13.6), (50, 18), (48.4, 13.6), (44, 12), (48.4, 10.4)]],
-              fill=(244, 172, 40, 255))
-    im.save(path)
+    """Resize src/kr/avatar-favicon.png crisply for Apple touch icon (180px) or tab icon (32px)."""
+    from PIL import Image
+    im = Image.open(AVATAR_SRC).convert('RGBA')
+    im.resize((size, size), Image.Resampling.LANCZOS).save(path, optimize=True)
 
 
 def write_assets(out):
@@ -116,7 +113,8 @@ def write_assets(out):
     for f in ['kr.css', 'kr.js', *VENDOR]:
         shutil.copyfile(UI / f, out / OUT_DIR / f.split('/')[-1])
     (out / (FAVICON + '.svg')).write_text(favicon_svg())
-    favicon_png(out / (FAVICON + '.png'))
+    favicon_png(out / (FAVICON + '.png'), 180)
+    favicon_png(out / (FAVICON + '-32.png'), 32)
 
 
 # ------------------------------------------------------------------ markup
