@@ -26,9 +26,9 @@ import fetch_contributions as FC
 
 SITE = 'https://karthikreddy1999.github.io'
 SITE_NAME = 'Karthik Reddy — Portfolio'
-OG_IMAGE = SITE + '/' + C.IMG + 'kr/share-card.jpg'
+OG_IMAGE = SITE + '/' + C.IMG + 'kr/share-card-v2.jpg'
 OG_IMAGE_SIZE = (1200, 630, 'image/jpeg')
-OG_IMAGE_ALT = 'Karthik Reddy, Full-Stack & AI Engineer — open to full-time roles'
+OG_IMAGE_ALT = 'Hand-drawn card reading "Karthik Reddy — Full-stack apps & AI development", with a small cartoon avatar and doodles'
 X_HANDLE = '@Karthi_926'
 THEME_COLOR = '#fff9f2'
 
